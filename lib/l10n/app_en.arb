@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "appTitle": "Learning Go",
+  "@appTitle": {
+    "description": "Application name shown in the window title and on the home screen."
+  },
+  "homeTagline": "Small steps, bright colors, real code. Let’s learn together!",
+  "@homeTagline": {
+    "description": "Friendly subtitle on the home screen."
+  },
+  "languageGo": "Go",
+  "@languageGo": {
+    "description": "Label of the Go programming language chip. Keep the language name untranslated."
+  },
+  "comingSoon": "More languages coming soon",
+  "@comingSoon": {
+    "description": "Chip label for programming languages that are planned but not available yet."
+  }
+}

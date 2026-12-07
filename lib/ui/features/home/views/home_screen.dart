@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/strings.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 
@@ -13,6 +13,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final strings = AppLocalizations.of(context);
 
     return Scaffold(
       body: DecoratedBox(
@@ -31,7 +32,7 @@ class HomeScreen extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    AppStrings.appTitle,
+                    strings.appTitle,
                     textAlign: TextAlign.center,
                     style: textTheme.displaySmall?.copyWith(
                       color: Colors.white,
@@ -40,24 +41,27 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.medium),
                   Text(
-                    AppStrings.homeTagline,
+                    strings.homeTagline,
                     textAlign: TextAlign.center,
                     style: textTheme.titleMedium?.copyWith(color: Colors.white),
                   ),
                   const SizedBox(height: AppSpacing.xLarge),
-                  const Wrap(
+                  Wrap(
                     spacing: AppSpacing.small,
                     runSpacing: AppSpacing.small,
                     alignment: WrapAlignment.center,
                     children: [
                       Chip(
-                        avatar: Icon(Icons.code, color: AppColors.ink),
-                        label: Text(AppStrings.languageGo),
+                        avatar: const Icon(Icons.code, color: AppColors.ink),
+                        label: Text(strings.languageGo),
                         backgroundColor: AppColors.sunshine,
                       ),
                       Chip(
-                        avatar: Icon(Icons.auto_awesome, color: AppColors.ink),
-                        label: Text(AppStrings.comingSoon),
+                        avatar: const Icon(
+                          Icons.auto_awesome,
+                          color: AppColors.ink,
+                        ),
+                        label: Text(strings.comingSoon),
                         backgroundColor: Colors.white,
                       ),
                     ],

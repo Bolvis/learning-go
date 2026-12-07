@@ -23,12 +23,12 @@
 │   ├── domain/
 │   │   ├── models/           # app-wide immutable models
 │   │   └── use_cases/        # <verb>_<noun>_use_case.dart
-│   ├── l10n/                 # app_en.arb, … (ADR-0007)
+│   ├── l10n/                 # app_en.arb, app_pl.arb, app_ru.arb (ADR-0007, ADR-0019)
+│   │   └── generated/        # gen-l10n output, git-ignored
 │   ├── ui/
 │   │   ├── core/
 │   │   │   ├── theme/        # design tokens + ThemeData (ADR-0011)
-│   │   │   ├── widgets/      # shared, reusable widgets
-│   │   │   └── strings.dart  # UI strings until gen-l10n is set up
+│   │   │   └── widgets/      # shared, reusable widgets
 │   │   └── features/
 │   │       └── <feature>/
 │   │           ├── view_models/<feature>_view_model.dart

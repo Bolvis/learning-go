@@ -32,7 +32,12 @@ mandatory. Read the linked guideline before working in its area.
 ## Code rules (see docs/guidelines/coding-standards.md)
 
 - No raw colors, paddings, radii or UI strings in widgets: use
-  `Theme.of(context)`, `AppColors`, `AppSpacing`, `AppRadii`, `AppStrings`.
+  `Theme.of(context)`, `AppColors`, `AppSpacing`, `AppRadii`,
+  `AppLocalizations.of(context)`.
+- **Every new text in English, Polish and Russian** (ADR-0019): add the
+  key to `lib/l10n/app_en.arb` (with a `description`), `app_pl.arb` and
+  `app_ru.arb` in the same change, with real translations.
+  `test/l10n/arb_files_test.dart` fails otherwise.
 - Import Material from `package:material_ui/material_ui.dart`, never the
   deprecated `package:flutter/material.dart`.
 - Extract widgets into classes, not `_buildX()` methods. Use `const`.

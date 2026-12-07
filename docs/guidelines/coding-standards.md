@@ -50,7 +50,11 @@ repeated here.
 - No business logic in widgets: no parsing, no repository calls, no
   `if (language == 'go')`.
 - No raw colors, sizes or strings: use `Theme.of(context)`, `AppColors`,
-  `AppSpacing`, `AppRadii` and `AppStrings`/l10n.
+  `AppSpacing`, `AppRadii` and `AppLocalizations.of(context)`.
+- Every new text goes into `lib/l10n/app_en.arb` (with a `description`),
+  `app_pl.arb` **and** `app_ru.arb` in the same change (ADR-0019). Use
+  ICU `plural`/`select` instead of concatenating strings. Then run
+  `flutter pub get` to regenerate `lib/l10n/generated/` (git-ignored).
 - Lay out for every screen size: use `LayoutBuilder` / `MediaQuery.sizeOf`
   breakpoints, never assume a phone.
 

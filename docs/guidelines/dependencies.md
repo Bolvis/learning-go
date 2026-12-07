@@ -10,6 +10,8 @@ here in the same pull request.
 | ------- | --------- | --- | --- |
 | `flutter` (SDK) | flutter.dev | Framework | [0002](../adr/0002-use-flutter-for-all-platforms.md) |
 | `material_ui` | flutter.dev | Material 3 widgets (replaces deprecated `package:flutter/material.dart`) | [0011](../adr/0011-playful-design-system.md) |
+| `flutter_localizations` (SDK) | flutter.dev | Localized Material/Cupertino widgets, gen-l10n | [0007](../adr/0007-localization-with-gen-l10n.md), [0019](../adr/0019-every-text-in-english-polish-and-russian.md) |
+| `intl` | dart.dev | Message formatting, plurals, dates for gen-l10n | [0007](../adr/0007-localization-with-gen-l10n.md) |
 
 ## Development
 
@@ -24,7 +26,6 @@ here in the same pull request.
 | ------- | ---- | --- |
 | `provider` | First repository | [0004](../adr/0004-state-management-and-dependency-injection.md) |
 | `go_router` | Second screen | [0006](../adr/0006-declarative-routing-with-go-router.md) |
-| `flutter_localizations`, `intl` | gen-l10n setup (already transitive via `material_ui`; declare explicitly when used) | [0007](../adr/0007-localization-with-gen-l10n.md) |
 | `freezed`, `freezed_annotation`, `json_serializable`, `json_annotation`, `build_runner` | First model | [0013](../adr/0013-immutable-models-with-freezed.md) |
 | `http` | First network service | [0014](../adr/0014-code-execution-strategy.md) |
 | `integration_test` (SDK) | First integration test | [0010](../adr/0010-testing-strategy.md) |

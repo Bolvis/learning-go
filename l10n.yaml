@@ -1,0 +1,10 @@
+# gen-l10n configuration (ADR-0007). Every message must exist in every
+# ARB file: English, Polish and Russian (ADR-0019).
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# AppLocalizations.of(context) returns a non-null value, so widgets never
+# need the `!` operator.
+nullable-getter: false

@@ -41,3 +41,4 @@ Every architecture decision in this project is written down as an ADR
 | [0013](0013-immutable-models-with-freezed.md) | Immutable models with freezed and json_serializable | Accepted |
 | [0014](0014-code-execution-strategy.md) | Code execution strategy | **Proposed** |
 | [0015](0015-ai-assisted-development.md) | AI-assisted development setup | Accepted |
+| [0019](0019-every-text-in-english-polish-and-russian.md) | Every user-facing text in English, Polish and Russian | Accepted |
