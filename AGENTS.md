@@ -26,8 +26,15 @@ mandatory. Read the linked guideline before working in its area.
   expected failures, no try/catch in ViewModels or views.
 - `provider` is for dependency injection only, wired in
   `lib/config/dependencies.dart`.
-- Lessons are data in `assets/lessons/<language>/`; the UI is
-  language-agnostic (ADR-0012).
+- Learning content is **courses**: JSON files imported at runtime
+  (ADR-0016), stored with `shared_preferences` behind
+  `CourseStorageService` (ADR-0017). Format: `docs/courses/README.md`.
+  The UI is language-agnostic.
+- Colors behind text come from a `ColorPair`; `contrast_test.dart`
+  enforces WCAG AA (ADR-0018).
+- After changing a `freezed`/`json_serializable` model, run
+  `dart run build_runner build --delete-conflicting-outputs` and commit
+  the generated files (ADR-0013).
 
 ## Code rules (see docs/guidelines/coding-standards.md)
 

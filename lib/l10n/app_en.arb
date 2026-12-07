@@ -15,5 +15,295 @@
   "comingSoon": "More languages coming soon",
   "@comingSoon": {
     "description": "Chip label for programming languages that are planned but not available yet."
+  },
+  "coursesTitle": "Your courses",
+  "@coursesTitle": {
+    "description": "Heading above the list of imported courses."
+  },
+  "importCourse": "Import course",
+  "@importCourse": {
+    "description": "Button that opens a file picker to import a course JSON file."
+  },
+  "addExampleCourse": "Add example course",
+  "@addExampleCourse": {
+    "description": "Button that adds the example course bundled with the app."
+  },
+  "emptyCoursesTitle": "No courses yet",
+  "@emptyCoursesTitle": {
+    "description": "Title shown when no course has been imported."
+  },
+  "emptyCoursesBody": "Import a course file from your teacher, or start with the example course.",
+  "@emptyCoursesBody": {
+    "description": "Explanation shown when no course has been imported."
+  },
+  "courseImported": "“{title}” is ready. Let’s go!",
+  "@courseImported": {
+    "description": "Snack bar after a course was imported.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Podstawy Go"
+      }
+    }
+  },
+  "importFailedTitle": "This course can’t be imported",
+  "@importFailedTitle": {
+    "description": "Title of the dialog shown when a course file is invalid."
+  },
+  "importFailedGeneric": "Something went wrong while reading the file. Please try again.",
+  "@importFailedGeneric": {
+    "description": "Shown when a course file could not be read for an unknown reason."
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "Button that closes an information dialog."
+  },
+  "loadFailed": "Something went wrong. Please try again.",
+  "@loadFailed": {
+    "description": "Shown when data could not be loaded."
+  },
+  "retry": "Try again",
+  "@retry": {
+    "description": "Button that retries loading."
+  },
+  "lessonCount": "{count, plural, =1{1 lesson} other{{count} lessons}}",
+  "@lessonCount": {
+    "description": "Number of lessons in a course.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "courseOptions": "Course options",
+  "@courseOptions": {
+    "description": "Tooltip of the menu button on a course card."
+  },
+  "deleteCourse": "Delete course",
+  "@deleteCourse": {
+    "description": "Menu item that deletes a course."
+  },
+  "deleteCourseTitle": "Delete “{title}”?",
+  "@deleteCourseTitle": {
+    "description": "Title of the dialog confirming deletion of a course.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Podstawy Go"
+      }
+    }
+  },
+  "deleteCourseBody": "You can import it again later.",
+  "@deleteCourseBody": {
+    "description": "Body of the dialog confirming deletion of a course."
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Button that closes a dialog without doing anything."
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Button that confirms a deletion."
+  },
+  "byAuthor": "by {author}",
+  "@byAuthor": {
+    "description": "Shows who wrote a course.",
+    "placeholders": {
+      "author": {
+        "type": "String",
+        "example": "Dawid"
+      }
+    }
+  },
+  "lessonsHeading": "Lessons",
+  "@lessonsHeading": {
+    "description": "Heading above the list of lessons of a course."
+  },
+  "courseNotFound": "This course could not be found.",
+  "@courseNotFound": {
+    "description": "Shown when a course id in the address does not exist."
+  },
+  "lessonNotFound": "This lesson could not be found.",
+  "@lessonNotFound": {
+    "description": "Shown when a lesson id in the address does not exist."
+  },
+  "lessonProgress": "Lesson {number} of {total}",
+  "@lessonProgress": {
+    "description": "Position of the current lesson in its course.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionExplanation": "Learn",
+  "@sectionExplanation": {
+    "description": "Heading of the lesson section that explains new things."
+  },
+  "sectionTask": "Your task",
+  "@sectionTask": {
+    "description": "Heading of the lesson section with the exercise."
+  },
+  "sectionStarterCode": "Starter code",
+  "@sectionStarterCode": {
+    "description": "Heading of the code the learner starts from."
+  },
+  "sectionExampleRun": "Example run",
+  "@sectionExampleRun": {
+    "description": "Heading of a terminal transcript showing a correct program run."
+  },
+  "sectionHints": "Hints",
+  "@sectionHints": {
+    "description": "Heading of the hints section."
+  },
+  "showHint": "Show a hint",
+  "@showHint": {
+    "description": "Button revealing the next hint."
+  },
+  "hintNumber": "Hint {number}",
+  "@hintNumber": {
+    "description": "Label of a revealed hint.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionSolution": "Solution",
+  "@sectionSolution": {
+    "description": "Heading of the example solution."
+  },
+  "showSolution": "Show solution",
+  "@showSolution": {
+    "description": "Button revealing the example solution."
+  },
+  "hideSolution": "Hide solution",
+  "@hideSolution": {
+    "description": "Button hiding the example solution."
+  },
+  "copyCode": "Copy code",
+  "@copyCode": {
+    "description": "Tooltip of the button copying code to the clipboard."
+  },
+  "codeCopied": "Code copied!",
+  "@codeCopied": {
+    "description": "Snack bar after code was copied."
+  },
+  "previousLesson": "Previous lesson",
+  "@previousLesson": {
+    "description": "Button going to the previous lesson."
+  },
+  "nextLesson": "Next lesson",
+  "@nextLesson": {
+    "description": "Button going to the next lesson."
+  },
+  "runInEditorNote": "Write and run this code in your Go editor. Running code right here in the app is coming soon!",
+  "@runInEditorNote": {
+    "description": "Note explaining that code runs outside the app for now."
+  },
+  "terminalInput": "You type: {text}",
+  "@terminalInput": {
+    "description": "Screen-reader label for a line the user types in an example run.",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "Ala"
+      }
+    }
+  },
+  "courseErrorInCourse": "Problem in the course details:",
+  "@courseErrorInCourse": {
+    "description": "First line of an import error that concerns the course itself."
+  },
+  "courseErrorInLesson": "Problem in lesson {number}:",
+  "@courseErrorInLesson": {
+    "description": "First line of an import error that concerns one lesson.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "courseErrorInvalidJson": "The file is not valid JSON. Check for missing commas, quotes or brackets.",
+  "@courseErrorInvalidJson": {
+    "description": "Import error: the file is not JSON."
+  },
+  "courseErrorNotAnObject": "The whole file must be a single JSON object, starting with a curly bracket.",
+  "@courseErrorNotAnObject": {
+    "description": "Import error: the JSON is not an object."
+  },
+  "courseErrorUnsupportedVersion": "This course uses format version {version}, but this app understands version {supported}. Please update the app.",
+  "@courseErrorUnsupportedVersion": {
+    "description": "Import error: unknown schemaVersion.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "2"
+      },
+      "supported": {
+        "type": "int"
+      }
+    }
+  },
+  "courseErrorMissingField": "The field “{field}” is missing.",
+  "@courseErrorMissingField": {
+    "description": "Import error: a required JSON field is missing. The field name stays in English.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "title"
+      }
+    }
+  },
+  "courseErrorNullField": "The field “{field}” must not be null.",
+  "@courseErrorNullField": {
+    "description": "Import error: a JSON field is null.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "title"
+      }
+    }
+  },
+  "courseErrorWrongType": "The field “{field}” has the wrong type.",
+  "@courseErrorWrongType": {
+    "description": "Import error: a JSON field has the wrong type, e.g. a number instead of text.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "title"
+      }
+    }
+  },
+  "courseErrorInvalidId": "The id “{id}” may only contain lowercase letters, digits and dashes.",
+  "@courseErrorInvalidId": {
+    "description": "Import error: an id has invalid characters.",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "Lesson 1"
+      }
+    }
+  },
+  "courseErrorEmptyTitle": "The title must not be empty.",
+  "@courseErrorEmptyTitle": {
+    "description": "Import error: an empty title."
+  },
+  "courseErrorNoLessons": "The course must contain at least one lesson.",
+  "@courseErrorNoLessons": {
+    "description": "Import error: no lessons."
+  },
+  "courseErrorDuplicateLessonId": "The id “{id}” is used by more than one lesson.",
+  "@courseErrorDuplicateLessonId": {
+    "description": "Import error: two lessons share an id.",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "Lesson 1"
+      }
+    }
   }
 }

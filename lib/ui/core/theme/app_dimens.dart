@@ -24,3 +24,10 @@ abstract final class AppRadii {
   /// Cards and panels.
   static const double large = 24;
 }
+
+/// Layout limits.
+abstract final class AppLayout {
+  /// Content never gets wider than this, so lines stay readable on
+  /// desktop and tablets.
+  static const double contentMaxWidth = 840;
+}

@@ -1,6 +1,6 @@
 # ADR-0012: Lessons as data, organized in language packs
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0016](0016-courses-as-importable-json-files.md)
 - **Date:** 2026-12-07
 - **Deciders:** Bolvis
 

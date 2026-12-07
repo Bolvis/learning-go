@@ -31,5 +31,6 @@ flutter test integration_test        # end-to-end, needs a device/desktop
 | `data/repositories/`, `data/services/` | Unit with fake services / fake HTTP client |
 | `view_models/` | Unit: initial state, each command, success and error |
 | `views/` | Widget: loading, content, error states; main interactions |
-| Bundled lessons | A test that parses every lesson file |
+| Bundled courses | A test that parses every course in `assets/courses/` |
+| Colors | `contrast_test.dart`: every color pair ≥ 4.5:1 (ADR-0018) |
 | Critical flows | Integration test |

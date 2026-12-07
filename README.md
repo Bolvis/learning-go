@@ -5,8 +5,8 @@ built to grow into other languages. It is inspired by the joyful feel of
 Swift Playgrounds, but it is **not Mac-only**: it is written in Flutter and
 runs on Windows, Linux, macOS, Android, iOS and the web.
 
-> Status: early. The project structure, guidelines and architecture
-> decisions are in place; features come next.
+> Status: early. Courses can be imported from JSON files and browsed
+> lesson by lesson; running code inside the app is the next big step.
 
 ## Getting started
 
@@ -30,6 +30,7 @@ flutter test
 
 - 📐 [Architecture Decision Records](docs/adr/README.md): *why* things are the way they are
 - 📏 [Development guidelines](docs/guidelines/README.md): *how* to write code here
+- 📚 [Writing a course](docs/courses/README.md): the JSON course format for teachers
 - 🤖 [AGENTS.md](AGENTS.md): instructions for AI coding assistants
   (setup per <https://docs.flutter.dev/ai/get-started>)
 - 🤝 [CONTRIBUTING.md](CONTRIBUTING.md)

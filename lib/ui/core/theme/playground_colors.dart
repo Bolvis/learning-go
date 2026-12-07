@@ -1,36 +1,48 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'color_pair.dart';
 
 /// Extra theme colors that Material's [ColorScheme] has no slot for, such
-/// as the rotating accent colors given to lessons and chapters.
+/// as the accent color of each course.
 ///
-/// Read it with `Theme.of(context).extension<PlaygroundColors>()!`.
+/// Read it with `PlaygroundColors.of(context)`.
 @immutable
 class PlaygroundColors extends ThemeExtension<PlaygroundColors> {
   /// Creates a set of playground colors.
   const PlaygroundColors({required this.accents});
 
-  /// The default accent rotation.
+  /// The default accent rotation: bright and deep colors alternate.
   static const PlaygroundColors standard = PlaygroundColors(
     accents: [
-      AppColors.grape,
-      AppColors.ocean,
-      AppColors.mint,
-      AppColors.sunshine,
-      AppColors.tangerine,
-      AppColors.berry,
+      AppColors.grapeDeepPair,
+      AppColors.sunshinePair,
+      AppColors.oceanDeepPair,
+      AppColors.mintPair,
+      AppColors.berryDeepPair,
+      AppColors.tangerinePair,
+      AppColors.mintDeepPair,
     ],
   );
 
-  /// Accent colors, cycled through by index.
-  final List<Color> accents;
+  /// Accent color pairs, cycled through by index.
+  final List<ColorPair> accents;
+
+  /// The playground colors of the nearest theme.
+  static PlaygroundColors of(BuildContext context) =>
+      Theme.of(context).extension<PlaygroundColors>() ?? standard;
 
   /// Returns the accent for [index], wrapping around the list.
-  Color accentAt(int index) => accents[index % accents.length];
+  ColorPair accentAt(int index) => accents[index % accents.length];
+
+  /// A stable accent for [key] (e.g. a course id): the same key always
+  /// gets the same color, on every run and every device.
+  ColorPair accentFor(String key) => accentAt(
+    key.codeUnits.fold(17, (hash, unit) => (hash * 31 + unit) & 0x3fffffff),
+  );
 
   @override
-  PlaygroundColors copyWith({List<Color>? accents}) =>
+  PlaygroundColors copyWith({List<ColorPair>? accents}) =>
       PlaygroundColors(accents: accents ?? this.accents);
 
   @override
@@ -41,7 +53,7 @@ class PlaygroundColors extends ThemeExtension<PlaygroundColors> {
     return PlaygroundColors(
       accents: [
         for (var i = 0; i < accents.length; i++)
-          Color.lerp(accents[i], other.accentAt(i), t)!,
+          ColorPair.lerp(accents[i], other.accentAt(i), t),
       ],
     );
   }

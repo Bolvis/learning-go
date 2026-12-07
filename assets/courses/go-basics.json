@@ -1,0 +1,251 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Bolvis/learning-go/main/docs/courses/course.schema.json",
+  "schemaVersion": 1,
+  "id": "go-podstawy",
+  "title": "Podstawy Go",
+  "description": "Pierwsze kroki w języku Go: wypisywanie tekstu, zmienne, rozmowa z użytkownikiem i prosty kalkulator.",
+  "programmingLanguage": "go",
+  "author": "Dawid",
+  "lessons": [
+    {
+      "id": "czesc-swiecie",
+      "title": "Cześć, świecie!",
+      "explanation": [
+        "Każdy program w Go zaczyna się od linijki `package main` i funkcji `main`. Komputer czyta polecenia z funkcji `main` po kolei, od góry do dołu.",
+        "",
+        "Linijka `import \"fmt\"` pozwala nam używać paczki `fmt`. Ta paczka umie wypisywać tekst na ekran.",
+        "",
+        "`fmt.Println(\"...\")` wypisuje tekst z nawiasu i przechodzi do nowej linii. Tekst zawsze zapisujemy w cudzysłowie."
+      ],
+      "task": [
+        "Napisz program, który wypisze na ekran: Cześć, świecie!",
+        "Kiedy zadziała, zmień tekst tak, żeby program przywitał Ciebie po imieniu."
+      ],
+      "starterCode": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "func main() {",
+        "\t// Tu wpisz polecenie, które wypisze powitanie",
+        "}"
+      ],
+      "hints": [
+        "Użyj funkcji `fmt.Println`.",
+        "Tekst musi być w cudzysłowie, a cudzysłów w nawiasie: `fmt.Println(\"Cześć, świecie!\")`"
+      ],
+      "solution": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "func main() {",
+        "\tfmt.Println(\"Cześć, świecie!\")",
+        "}"
+      ],
+      "exampleRun": [
+        "Cześć, świecie!"
+      ]
+    },
+    {
+      "id": "jak-masz-na-imie",
+      "title": "Jak masz na imię?",
+      "explanation": [
+        "Program może z nami rozmawiać! Żeby zapamiętać odpowiedź, potrzebujemy zmiennej, czyli pudełka z nazwą, do którego wkładamy wartość.",
+        "",
+        "`var imię string` tworzy pudełko o nazwie `imię`, w którym trzymamy tekst (`string`).",
+        "",
+        "`fmt.Scanln(&imię)` czeka, aż ktoś coś wpisze i naciśnie Enter, a potem wkłada to do pudełka `imię`. Znaczek `&` mówi: włóż to do tego pudełka.",
+        "",
+        "`fmt.Printf(\"Cześć %s!\\n\", imię)` wypisuje tekst, a w miejsce `%s` wstawia zawartość zmiennej. `\\n` oznacza nową linię."
+      ],
+      "task": [
+        "Napisz program, który zapyta: Jak masz na imię?",
+        "Potem odczyta imię i przywita się, np.: Cześć Ala!"
+      ],
+      "starterCode": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "func main() {",
+        "\tvar imię string",
+        "\tfmt.Println(\"Jak masz na imię?\")",
+        "\t// 1. Odczytaj imię za pomocą fmt.Scanln",
+        "\t// 2. Przywitaj się za pomocą fmt.Printf",
+        "}"
+      ],
+      "hints": [
+        "Do odczytania imienia użyj `fmt.Scanln(&imię)`.",
+        "W `fmt.Printf` napisz `%s` tam, gdzie ma się pojawić imię, a zmienną podaj po przecinku.",
+        "Nie zapomnij o `\\n` na końcu tekstu w `Printf`, żeby przejść do nowej linii."
+      ],
+      "solution": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "func main() {",
+        "\tvar imię string",
+        "\tfmt.Println(\"Jak masz na imię?\")",
+        "\tfmt.Scanln(&imię)",
+        "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
+        "}"
+      ],
+      "exampleRun": [
+        "Jak masz na imię?",
+        "> Ala",
+        "Cześć Ala!"
+      ]
+    },
+    {
+      "id": "ile-mamy-razem-lat",
+      "title": "Ile mamy razem lat?",
+      "explanation": [
+        "Zmienne mogą trzymać nie tylko tekst, ale też liczby. Liczby całkowite mają typ `int`.",
+        "",
+        "Stała (`const`) to pudełko, którego zawartości nie można zmienić. Przydaje się na wartości, które się nie zmieniają, np. wiek brata w tym programie.",
+        "",
+        "Liczby możemy dodawać znakiem `+`. Zapis `razem := wiek + wiekBrata` tworzy nową zmienną `razem` i od razu wkłada do niej wynik.",
+        "",
+        "W `fmt.Printf` liczby wstawiamy znaczkiem `%d` (a tekst, jak już wiesz, znaczkiem `%s`)."
+      ],
+      "task": [
+        "Zapytaj o imię i o wiek.",
+        "Potem wypisz, ile lat macie razem z bratem."
+      ],
+      "starterCode": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "const wiekBrata = 25",
+        "",
+        "func main() {",
+        "\tvar imię string",
+        "\tfmt.Println(\"Jak masz na imię?\")",
+        "\tfmt.Scanln(&imię)",
+        "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
+        "",
+        "\t// 1. Utwórz zmienną wiek typu int",
+        "\t// 2. Zapytaj o wiek i odczytaj go",
+        "\t// 3. Policz i wypisz, ile macie razem lat",
+        "}"
+      ],
+      "hints": [
+        "Zmienną na liczbę tworzysz tak: `var wiek int`",
+        "Wiek odczytasz tak samo jak imię: `fmt.Scanln(&wiek)`",
+        "Wynik wypisz za pomocą `%d`: `fmt.Printf(\"Razem mamy %d lat!\\n\", razem)`"
+      ],
+      "solution": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "const wiekBrata = 25",
+        "",
+        "func main() {",
+        "\tvar imię string",
+        "\tfmt.Println(\"Jak masz na imię?\")",
+        "\tfmt.Scanln(&imię)",
+        "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
+        "",
+        "\tvar wiek int",
+        "\tfmt.Println(\"A ile masz lat?\")",
+        "\tfmt.Scanln(&wiek)",
+        "",
+        "\trazem := wiek + wiekBrata",
+        "\tfmt.Printf(\"Twój brat ma %d lat, a Ty, %s, masz %d lat.\\n\", wiekBrata, imię, wiek)",
+        "\tfmt.Printf(\"Razem macie %d lat!\\n\", razem)",
+        "}"
+      ],
+      "exampleRun": [
+        "Jak masz na imię?",
+        "> Ala",
+        "Cześć Ala!",
+        "A ile masz lat?",
+        "> 10",
+        "Twój brat ma 25 lat, a Ty, Ala, masz 10 lat.",
+        "Razem macie 35 lat!"
+      ]
+    },
+    {
+      "id": "kalkulator",
+      "title": "Kalkulator",
+      "explanation": [
+        "Czas na prawdziwy kalkulator! Program odczyta dwie liczby i znak działania.",
+        "",
+        "Instrukcja `switch` sprawdza wartość zmiennej i wybiera pasujący przypadek (`case`). Jeśli żaden nie pasuje, wykona się `default`.",
+        "",
+        "Kilka zmiennych tego samego typu możesz utworzyć naraz: `var a, b int`"
+      ],
+      "task": [
+        "Zbuduj kalkulator, który odczyta dwie liczby i znak + albo -.",
+        "Dla + wypisz wynik dodawania, dla - wynik odejmowania, a dla innego znaku napisz: Niepoprawny znak.",
+        "Dla chętnych: dodaj mnożenie (*)."
+      ],
+      "starterCode": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "func main() {",
+        "\tfmt.Println(\"Witaj w kalkulatorze!\")",
+        "\tvar a, b int",
+        "\tfmt.Println(\"Podaj pierwszą liczbę:\")",
+        "\tfmt.Scanln(&a)",
+        "\tfmt.Println(\"Podaj drugą liczbę:\")",
+        "\tfmt.Scanln(&b)",
+        "",
+        "\tfmt.Println(\"Chcesz dodać czy odjąć? (+/-)\")",
+        "\tvar znak string",
+        "\tfmt.Scanln(&znak)",
+        "",
+        "\t// Użyj switch, żeby wybrać działanie",
+        "}"
+      ],
+      "hints": [
+        "Zacznij od: `switch znak {`",
+        "Każdy przypadek wygląda tak: `case \"+\":`, a pod nim polecenie, które wypisze `a+b`.",
+        "Na końcu dodaj `default:` z komunikatem o niepoprawnym znaku i zamknij `switch` nawiasem `}`."
+      ],
+      "solution": [
+        "package main",
+        "",
+        "import \"fmt\"",
+        "",
+        "func main() {",
+        "\tfmt.Println(\"Witaj w kalkulatorze!\")",
+        "\tvar a, b int",
+        "\tfmt.Println(\"Podaj pierwszą liczbę:\")",
+        "\tfmt.Scanln(&a)",
+        "\tfmt.Println(\"Podaj drugą liczbę:\")",
+        "\tfmt.Scanln(&b)",
+        "",
+        "\tfmt.Println(\"Chcesz dodać czy odjąć? (+/-)\")",
+        "\tvar znak string",
+        "\tfmt.Scanln(&znak)",
+        "",
+        "\tswitch znak {",
+        "\tcase \"+\":",
+        "\t\tfmt.Printf(\"Wynik dodawania: %d\\n\", a+b)",
+        "\tcase \"-\":",
+        "\t\tfmt.Printf(\"Wynik odejmowania: %d\\n\", a-b)",
+        "\tdefault:",
+        "\t\tfmt.Println(\"Niepoprawny znak\")",
+        "\t}",
+        "}"
+      ],
+      "exampleRun": [
+        "Witaj w kalkulatorze!",
+        "Podaj pierwszą liczbę:",
+        "> 7",
+        "Podaj drugą liczbę:",
+        "> 5",
+        "Chcesz dodać czy odjąć? (+/-)",
+        "> +",
+        "Wynik dodawania: 12"
+      ]
+    }
+  ]
+}

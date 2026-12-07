@@ -7,9 +7,10 @@
 ├── pubspec.yaml
 ├── assets/
 │   ├── images/
-│   └── lessons/<language>/   # lesson content as data (ADR-0012)
+│   └── courses/              # bundled example course(s) (ADR-0016)
 ├── docs/
 │   ├── adr/                  # architecture decision records
+│   ├── courses/              # course file format + JSON Schema
 │   └── guidelines/           # these documents
 ├── lib/
 │   ├── main.dart             # runApp only
@@ -38,7 +39,8 @@
 ├── test/                     # mirrors lib/ exactly
 ├── testing/
 │   ├── fakes/                # fake_<name>_repository.dart, fake_<name>_service.dart
-│   └── fixtures/             # sample lessons, JSON payloads
+│   ├── fixtures/             # sample courses, JSON payloads
+│   └── test_app.dart         # wraps a screen with theme + localizations
 └── integration_test/         # <flow>_test.dart
 ```
 

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Bolvis/learning-go/main/docs/courses/course.schema.json",
+  "title": "Learning Go course",
+  "description": "A course file that can be imported into the Learning Go app (schemaVersion 1). See docs/courses/README.md.",
+  "type": "object",
+  "$defs": {
+    "text": {
+      "description": "Text: either one string, or an array of lines (joined with new lines).",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "lesson": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "explanation",
+        "task"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "Unique within the course."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "$ref": "#/$defs/text",
+          "description": "What the learner needs to know."
+        },
+        "task": {
+          "$ref": "#/$defs/text",
+          "description": "What the learner should do."
+        },
+        "starterCode": {
+          "$ref": "#/$defs/text",
+          "description": "Code the learner starts from."
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Revealed one by one."
+        },
+        "solution": {
+          "$ref": "#/$defs/text",
+          "description": "Example solution, hidden until requested."
+        },
+        "exampleRun": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What a run looks like in the terminal, line by line. Lines starting with '> ' are typed by the user."
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "programmingLanguage",
+    "lessons"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Importing a course with an existing id replaces it."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "$ref": "#/$defs/text"
+    },
+    "programmingLanguage": {
+      "type": "string",
+      "examples": [
+        "go"
+      ]
+    },
+    "author": {
+      "type": "string"
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/lesson"
+      }
+    }
+  }
+}
