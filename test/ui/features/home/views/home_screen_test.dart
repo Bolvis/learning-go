@@ -55,7 +55,7 @@ void main() {
 
     await pumpHome(tester);
 
-    expect(find.text(testCourse.title), findsOneWidget);
+    expect(find.text('Test course'), findsOneWidget);
     expect(find.text('3 lessons  ·  by Tester'), findsOneWidget);
     expect(find.text('Import course'), findsOneWidget);
   });
@@ -67,7 +67,7 @@ void main() {
     await tester.tap(find.text('Add example course'));
     await tester.pumpAndSettle();
 
-    expect(find.text(testCourse.title), findsOneWidget);
+    expect(find.text('Test course'), findsOneWidget);
     expect(find.text('“Test course” is ready. Let’s go!'), findsOneWidget);
   });
 

@@ -54,5 +54,7 @@
   "courseErrorInvalidId": "Идентификатор «{id}» может содержать только строчные буквы, цифры и дефисы.",
   "courseErrorEmptyTitle": "Название не может быть пустым.",
   "courseErrorNoLessons": "Курс должен содержать хотя бы один урок.",
-  "courseErrorDuplicateLessonId": "Идентификатор «{id}» используется в нескольких уроках."
+  "courseErrorDuplicateLessonId": "Идентификатор «{id}» используется в нескольких уроках.",
+  "courseErrorInvalidLanguageCode": "«{code}» — не код языка. Используй две или три строчные буквы, например «pl», «en» или «ru».",
+  "courseErrorMissingTranslation": "У поля «{field}» нет перевода «{language}», хотя этот язык указан в курсе."
 }

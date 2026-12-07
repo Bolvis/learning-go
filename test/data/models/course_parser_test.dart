@@ -26,18 +26,20 @@ void main() {
       final course = parseOk(validCourseJson);
 
       expect(course.id, 'test-course');
-      expect(course.description, 'Line one\nLine two');
+      expect(course.description.resolve('en'), 'Line one\nLine two');
       expect(course.author, isEmpty);
+      expect(course.languages, isEmpty);
       expect(course.lessons, hasLength(2));
-      expect(course.lessons.first.task, 'Do this.\nThen that.');
+      expect(course.lessons.first.task.resolve('en'), 'Do this.\nThen that.');
       expect(
-        course.lessons.first.starterCode,
+        course.lessons.first.starterCode.resolve('en'),
         'package main\n\nfunc main() {\n\t// TODO\n}',
       );
     });
 
     test('marks lines starting with "> " as user input', () {
-      final run = parseOk(validCourseJson).lessons.first.exampleRun;
+      final run = parseOk(validCourseJson).lessons.first.exampleRun
+          .resolve('en');
 
       expect(run, const [
         TerminalLine(text: 'What is your name?', isInput: false),
@@ -49,10 +51,88 @@ void main() {
     test('uses defaults for optional lesson fields', () {
       final lesson = parseOk(validCourseJson).lessons[1];
 
-      expect(lesson.starterCode, isEmpty);
-      expect(lesson.hints, isEmpty);
-      expect(lesson.solution, isEmpty);
-      expect(lesson.exampleRun, isEmpty);
+      expect(lesson.starterCode.resolve('en'), isEmpty);
+      expect(lesson.hints.resolve('en'), isEmpty);
+      expect(lesson.solution.resolve('en'), isEmpty);
+      expect(lesson.exampleRun.resolve('en'), isEmpty);
+    });
+  });
+
+  group('translated course', () {
+    test('keeps every translation', () {
+      final course = parseOk(multilingualCourseJson);
+      final lesson = course.lessons.single;
+
+      expect(course.languages, ['pl', 'en']);
+      expect(course.title.resolve('pl'), 'Kurs');
+      expect(course.title.resolve('en'), 'Course');
+      expect(lesson.explanation.resolve('pl'), 'Wyjaśnienie.');
+      expect(lesson.hints.resolve('en'), ['Hint', 'Second hint']);
+      expect(
+        lesson.exampleRun.resolve('pl').last,
+        const TerminalLine(text: 'Ala', isInput: true),
+      );
+      // Plain values are shared by all languages.
+      expect(lesson.starterCode.resolve('pl'), 'package main');
+      expect(lesson.starterCode.resolve('en'), 'package main');
+    });
+
+    test('rejects a missing translation of a declared language', () {
+      final error = parseError(
+        multilingualCourseJson.replaceFirst(
+          '"languages": ["pl", "en"]',
+          '"languages": ["pl", "en", "ru"]',
+        ),
+      );
+
+      expect(error.problem, CourseFormatProblem.missingTranslation);
+      expect(error.field, 'title');
+      expect(error.value, 'ru');
+      expect(error.lessonNumber, isNull);
+    });
+
+    test('names the lesson with a missing translation', () {
+      final error = parseError(
+        multilingualCourseJson.replaceFirst(
+          '"task": {"pl": "Zadanie.", "en": "Task."}',
+          '"task": {"pl": "Zadanie."}',
+        ),
+      );
+
+      expect(error.problem, CourseFormatProblem.missingTranslation);
+      expect(error.field, 'task');
+      expect(error.value, 'en');
+      expect(error.lessonNumber, 1);
+    });
+
+    test('rejects an invalid language code', () {
+      final error = parseError(
+        multilingualCourseJson.replaceFirst('"en": "Course"', '"EN": "Course"'),
+      );
+
+      expect(error.problem, CourseFormatProblem.invalidLanguageCode);
+      expect(error.value, 'EN');
+    });
+
+    test('rejects an invalid entry in languages', () {
+      final error = parseError(
+        multilingualCourseJson.replaceFirst(
+          '["pl", "en"]',
+          '["pl", "english"]',
+        ),
+      );
+
+      expect(error.problem, CourseFormatProblem.invalidLanguageCode);
+      expect(error.field, 'languages');
+    });
+
+    test('rejects a title that is empty in one language', () {
+      final error = parseError(
+        multilingualCourseJson.replaceFirst('"en": "Hello"', '"en": " "'),
+      );
+
+      expect(error.problem, CourseFormatProblem.emptyTitle);
+      expect(error.lessonNumber, 1);
     });
   });
 

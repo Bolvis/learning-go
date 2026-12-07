@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../domain/models/course.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../core/content_language.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/playground_colors.dart';
 
@@ -29,6 +30,8 @@ class CourseCard extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final accent = PlaygroundColors.of(context).accentFor(course.id);
+    final language = contentLanguageOf(context, course);
+    final description = course.description.resolve(language);
 
     return Card(
       margin: EdgeInsets.zero,
@@ -50,7 +53,7 @@ class CourseCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      course.title,
+                      course.title.resolve(language),
                       style: textTheme.headlineSmall?.copyWith(
                         color: accent.foreground,
                         fontWeight: FontWeight.w800,
@@ -73,10 +76,10 @@ class CourseCard extends StatelessWidget {
                   ),
                 ],
               ),
-              if (course.description.isNotEmpty) ...[
+              if (description.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.small),
                 Text(
-                  course.description,
+                  description,
                   style: textTheme.bodyLarge?.copyWith(
                     color: accent.foreground,
                   ),

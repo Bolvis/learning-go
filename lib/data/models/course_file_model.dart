@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import 'lesson_file_model.dart';
-import 'multiline_text_converter.dart';
+import 'localized_converters.dart';
 
 part 'course_file_model.g.dart';
 
@@ -17,6 +17,7 @@ class CourseFileModel {
     required this.description,
     required this.programmingLanguage,
     required this.author,
+    required this.languages,
     required this.lessons,
   });
 
@@ -34,12 +35,13 @@ class CourseFileModel {
 
   /// Course title.
   @JsonKey(required: true, disallowNullValue: true)
-  final String title;
+  @LocalizedTextConverter()
+  final Map<String, String> title;
 
   /// Short description.
-  @JsonKey(defaultValue: '')
-  @MultilineTextConverter()
-  final String description;
+  @JsonKey(defaultValue: <String, String>{})
+  @LocalizedTextConverter()
+  final Map<String, String> description;
 
   /// Programming language taught, e.g. `go`.
   @JsonKey(required: true, disallowNullValue: true)
@@ -48,6 +50,10 @@ class CourseFileModel {
   /// Author name.
   @JsonKey(defaultValue: '')
   final String author;
+
+  /// Languages the course is fully translated into, preferred first.
+  @JsonKey(defaultValue: <String>[])
+  final List<String> languages;
 
   /// Lessons in order.
   @JsonKey(required: true, disallowNullValue: true)

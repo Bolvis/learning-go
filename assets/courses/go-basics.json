@@ -2,250 +2,775 @@
   "$schema": "https://raw.githubusercontent.com/Bolvis/learning-go/main/docs/courses/course.schema.json",
   "schemaVersion": 1,
   "id": "go-podstawy",
-  "title": "Podstawy Go",
-  "description": "Pierwsze kroki w języku Go: wypisywanie tekstu, zmienne, rozmowa z użytkownikiem i prosty kalkulator.",
+  "languages": [
+    "pl",
+    "en",
+    "ru"
+  ],
+  "title": {
+    "pl": "Podstawy Go",
+    "en": "Go basics",
+    "ru": "Основы Go"
+  },
+  "description": {
+    "pl": "Pierwsze kroki w języku Go: wypisywanie tekstu, zmienne, rozmowa z użytkownikiem i prosty kalkulator.",
+    "en": "First steps in Go: printing text, variables, talking to the user and a simple calculator.",
+    "ru": "Первые шаги в Go: вывод текста, переменные, разговор с пользователем и простой калькулятор."
+  },
   "programmingLanguage": "go",
   "author": "Dawid",
   "lessons": [
     {
       "id": "czesc-swiecie",
-      "title": "Cześć, świecie!",
-      "explanation": [
-        "Każdy program w Go zaczyna się od linijki `package main` i funkcji `main`. Komputer czyta polecenia z funkcji `main` po kolei, od góry do dołu.",
-        "",
-        "Linijka `import \"fmt\"` pozwala nam używać paczki `fmt`. Ta paczka umie wypisywać tekst na ekran.",
-        "",
-        "`fmt.Println(\"...\")` wypisuje tekst z nawiasu i przechodzi do nowej linii. Tekst zawsze zapisujemy w cudzysłowie."
-      ],
-      "task": [
-        "Napisz program, który wypisze na ekran: Cześć, świecie!",
-        "Kiedy zadziała, zmień tekst tak, żeby program przywitał Ciebie po imieniu."
-      ],
-      "starterCode": [
-        "package main",
-        "",
-        "import \"fmt\"",
-        "",
-        "func main() {",
-        "\t// Tu wpisz polecenie, które wypisze powitanie",
-        "}"
-      ],
-      "hints": [
-        "Użyj funkcji `fmt.Println`.",
-        "Tekst musi być w cudzysłowie, a cudzysłów w nawiasie: `fmt.Println(\"Cześć, świecie!\")`"
-      ],
-      "solution": [
-        "package main",
-        "",
-        "import \"fmt\"",
-        "",
-        "func main() {",
-        "\tfmt.Println(\"Cześć, świecie!\")",
-        "}"
-      ],
-      "exampleRun": [
-        "Cześć, świecie!"
-      ]
+      "title": {
+        "pl": "Cześć, świecie!",
+        "en": "Hello, world!",
+        "ru": "Привет, мир!"
+      },
+      "explanation": {
+        "pl": [
+          "Każdy program w Go zaczyna się od linijki `package main` i funkcji `main`. Komputer czyta polecenia z funkcji `main` po kolei, od góry do dołu.",
+          "",
+          "Linijka `import \"fmt\"` pozwala nam używać paczki `fmt`. Ta paczka umie wypisywać tekst na ekran.",
+          "",
+          "`fmt.Println(\"...\")` wypisuje tekst z nawiasu i przechodzi do nowej linii. Tekst zawsze zapisujemy w cudzysłowie."
+        ],
+        "en": [
+          "Every Go program starts with the line `package main` and the function `main`. The computer reads the commands in `main` one by one, from top to bottom.",
+          "",
+          "The line `import \"fmt\"` lets us use the `fmt` package. This package knows how to print text on the screen.",
+          "",
+          "`fmt.Println(\"...\")` prints the text in the brackets and moves to a new line. Text is always written in quotes."
+        ],
+        "ru": [
+          "Каждая программа на Go начинается со строки `package main` и функции `main`. Компьютер читает команды из `main` по порядку, сверху вниз.",
+          "",
+          "Строка `import \"fmt\"` позволяет пользоваться пакетом `fmt`. Этот пакет умеет выводить текст на экран.",
+          "",
+          "`fmt.Println(\"...\")` выводит текст из скобок и переходит на новую строку. Текст всегда пишем в кавычках."
+        ]
+      },
+      "task": {
+        "pl": [
+          "Napisz program, który wypisze na ekran: Cześć, świecie!",
+          "Kiedy zadziała, zmień tekst tak, żeby program przywitał Ciebie po imieniu."
+        ],
+        "en": [
+          "Write a program that prints: Hello, world!",
+          "When it works, change the text so the program greets you by your name."
+        ],
+        "ru": [
+          "Напиши программу, которая выведет на экран: Привет, мир!",
+          "Когда получится, измени текст, чтобы программа поздоровалась с тобой по имени."
+        ]
+      },
+      "starterCode": {
+        "pl": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\t// Tu wpisz polecenie, które wypisze powitanie",
+          "}"
+        ],
+        "en": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\t// Write the command that prints the greeting here",
+          "}"
+        ],
+        "ru": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\t// Напиши здесь команду, которая выведет приветствие",
+          "}"
+        ]
+      },
+      "hints": {
+        "pl": [
+          "Użyj funkcji `fmt.Println`.",
+          "Tekst musi być w cudzysłowie, a cudzysłów w nawiasie: `fmt.Println(\"Cześć, świecie!\")`"
+        ],
+        "en": [
+          "Use the `fmt.Println` function.",
+          "The text must be in quotes, and the quotes inside the brackets: `fmt.Println(\"Hello, world!\")`"
+        ],
+        "ru": [
+          "Используй функцию `fmt.Println`.",
+          "Текст должен быть в кавычках, а кавычки — в скобках: `fmt.Println(\"Привет, мир!\")`"
+        ]
+      },
+      "solution": {
+        "pl": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Cześć, świecie!\")",
+          "}"
+        ],
+        "en": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Hello, world!\")",
+          "}"
+        ],
+        "ru": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Привет, мир!\")",
+          "}"
+        ]
+      },
+      "exampleRun": {
+        "pl": [
+          "Cześć, świecie!"
+        ],
+        "en": [
+          "Hello, world!"
+        ],
+        "ru": [
+          "Привет, мир!"
+        ]
+      }
     },
     {
       "id": "jak-masz-na-imie",
-      "title": "Jak masz na imię?",
-      "explanation": [
-        "Program może z nami rozmawiać! Żeby zapamiętać odpowiedź, potrzebujemy zmiennej, czyli pudełka z nazwą, do którego wkładamy wartość.",
-        "",
-        "`var imię string` tworzy pudełko o nazwie `imię`, w którym trzymamy tekst (`string`).",
-        "",
-        "`fmt.Scanln(&imię)` czeka, aż ktoś coś wpisze i naciśnie Enter, a potem wkłada to do pudełka `imię`. Znaczek `&` mówi: włóż to do tego pudełka.",
-        "",
-        "`fmt.Printf(\"Cześć %s!\\n\", imię)` wypisuje tekst, a w miejsce `%s` wstawia zawartość zmiennej. `\\n` oznacza nową linię."
-      ],
-      "task": [
-        "Napisz program, który zapyta: Jak masz na imię?",
-        "Potem odczyta imię i przywita się, np.: Cześć Ala!"
-      ],
-      "starterCode": [
-        "package main",
-        "",
-        "import \"fmt\"",
-        "",
-        "func main() {",
-        "\tvar imię string",
-        "\tfmt.Println(\"Jak masz na imię?\")",
-        "\t// 1. Odczytaj imię za pomocą fmt.Scanln",
-        "\t// 2. Przywitaj się za pomocą fmt.Printf",
-        "}"
-      ],
-      "hints": [
-        "Do odczytania imienia użyj `fmt.Scanln(&imię)`.",
-        "W `fmt.Printf` napisz `%s` tam, gdzie ma się pojawić imię, a zmienną podaj po przecinku.",
-        "Nie zapomnij o `\\n` na końcu tekstu w `Printf`, żeby przejść do nowej linii."
-      ],
-      "solution": [
-        "package main",
-        "",
-        "import \"fmt\"",
-        "",
-        "func main() {",
-        "\tvar imię string",
-        "\tfmt.Println(\"Jak masz na imię?\")",
-        "\tfmt.Scanln(&imię)",
-        "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
-        "}"
-      ],
-      "exampleRun": [
-        "Jak masz na imię?",
-        "> Ala",
-        "Cześć Ala!"
-      ]
+      "title": {
+        "pl": "Jak masz na imię?",
+        "en": "What is your name?",
+        "ru": "Как тебя зовут?"
+      },
+      "explanation": {
+        "pl": [
+          "Program może z nami rozmawiać! Żeby zapamiętać odpowiedź, potrzebujemy zmiennej, czyli pudełka z nazwą, do którego wkładamy wartość.",
+          "",
+          "`var imię string` tworzy pudełko o nazwie `imię`, w którym trzymamy tekst (`string`).",
+          "",
+          "`fmt.Scanln(&imię)` czeka, aż ktoś coś wpisze i naciśnie Enter, a potem wkłada to do pudełka `imię`. Znaczek `&` mówi: włóż to do tego pudełka.",
+          "",
+          "`fmt.Printf(\"Cześć %s!\\n\", imię)` wypisuje tekst, a w miejsce `%s` wstawia zawartość zmiennej. `\\n` oznacza nową linię."
+        ],
+        "en": [
+          "A program can talk to us! To remember an answer we need a variable: a box with a name that we put a value into.",
+          "",
+          "`var name string` creates a box called `name` that holds text (`string`).",
+          "",
+          "`fmt.Scanln(&name)` waits until someone types something and presses Enter, then puts it into the box `name`. The `&` sign means: put it into this box.",
+          "",
+          "`fmt.Printf(\"Hi %s!\\n\", name)` prints text and puts the content of the variable where `%s` is. `\\n` means a new line."
+        ],
+        "ru": [
+          "Программа может с нами разговаривать! Чтобы запомнить ответ, нужна переменная — коробка с именем, в которую мы кладём значение.",
+          "",
+          "`var имя string` создаёт коробку с названием `имя`, в которой хранится текст (`string`).",
+          "",
+          "`fmt.Scanln(&имя)` ждёт, пока кто-нибудь что-то введёт и нажмёт Enter, а потом кладёт это в коробку `имя`. Значок `&` означает: положи это в эту коробку.",
+          "",
+          "`fmt.Printf(\"Привет, %s!\\n\", имя)` выводит текст и вставляет содержимое переменной вместо `%s`. `\\n` означает новую строку."
+        ]
+      },
+      "task": {
+        "pl": [
+          "Napisz program, który zapyta: Jak masz na imię?",
+          "Potem odczyta imię i przywita się, np.: Cześć Ala!"
+        ],
+        "en": [
+          "Write a program that asks: What is your name?",
+          "Then it reads the name and says hello, for example: Hi Alice!"
+        ],
+        "ru": [
+          "Напиши программу, которая спросит: Как тебя зовут?",
+          "Потом она прочитает имя и поздоровается, например: Привет, Аня!"
+        ]
+      },
+      "starterCode": {
+        "pl": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tvar imię string",
+          "\tfmt.Println(\"Jak masz na imię?\")",
+          "\t// 1. Odczytaj imię za pomocą fmt.Scanln",
+          "\t// 2. Przywitaj się za pomocą fmt.Printf",
+          "}"
+        ],
+        "en": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tvar name string",
+          "\tfmt.Println(\"What is your name?\")",
+          "\t// 1. Read the name with fmt.Scanln",
+          "\t// 2. Say hello with fmt.Printf",
+          "}"
+        ],
+        "ru": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tvar имя string",
+          "\tfmt.Println(\"Как тебя зовут?\")",
+          "\t// 1. Прочитай имя с помощью fmt.Scanln",
+          "\t// 2. Поздоровайся с помощью fmt.Printf",
+          "}"
+        ]
+      },
+      "hints": {
+        "pl": [
+          "Do odczytania imienia użyj `fmt.Scanln(&imię)`.",
+          "W `fmt.Printf` napisz `%s` tam, gdzie ma się pojawić imię, a zmienną podaj po przecinku.",
+          "Nie zapomnij o `\\n` na końcu tekstu w `Printf`, żeby przejść do nowej linii."
+        ],
+        "en": [
+          "To read the name, use `fmt.Scanln(&name)`.",
+          "In `fmt.Printf`, write `%s` where the name should appear, and give the variable after a comma.",
+          "Don't forget `\\n` at the end of the text in `Printf` to move to a new line."
+        ],
+        "ru": [
+          "Чтобы прочитать имя, используй `fmt.Scanln(&имя)`.",
+          "В `fmt.Printf` напиши `%s` там, где должно появиться имя, а переменную укажи после запятой.",
+          "Не забудь `\\n` в конце текста в `Printf`, чтобы перейти на новую строку."
+        ]
+      },
+      "solution": {
+        "pl": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tvar imię string",
+          "\tfmt.Println(\"Jak masz na imię?\")",
+          "\tfmt.Scanln(&imię)",
+          "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
+          "}"
+        ],
+        "en": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tvar name string",
+          "\tfmt.Println(\"What is your name?\")",
+          "\tfmt.Scanln(&name)",
+          "\tfmt.Printf(\"Hi %s!\\n\", name)",
+          "}"
+        ],
+        "ru": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tvar имя string",
+          "\tfmt.Println(\"Как тебя зовут?\")",
+          "\tfmt.Scanln(&имя)",
+          "\tfmt.Printf(\"Привет, %s!\\n\", имя)",
+          "}"
+        ]
+      },
+      "exampleRun": {
+        "pl": [
+          "Jak masz na imię?",
+          "> Ala",
+          "Cześć Ala!"
+        ],
+        "en": [
+          "What is your name?",
+          "> Alice",
+          "Hi Alice!"
+        ],
+        "ru": [
+          "Как тебя зовут?",
+          "> Аня",
+          "Привет, Аня!"
+        ]
+      }
     },
     {
       "id": "ile-mamy-razem-lat",
-      "title": "Ile mamy razem lat?",
-      "explanation": [
-        "Zmienne mogą trzymać nie tylko tekst, ale też liczby. Liczby całkowite mają typ `int`.",
-        "",
-        "Stała (`const`) to pudełko, którego zawartości nie można zmienić. Przydaje się na wartości, które się nie zmieniają, np. wiek brata w tym programie.",
-        "",
-        "Liczby możemy dodawać znakiem `+`. Zapis `razem := wiek + wiekBrata` tworzy nową zmienną `razem` i od razu wkłada do niej wynik.",
-        "",
-        "W `fmt.Printf` liczby wstawiamy znaczkiem `%d` (a tekst, jak już wiesz, znaczkiem `%s`)."
-      ],
-      "task": [
-        "Zapytaj o imię i o wiek.",
-        "Potem wypisz, ile lat macie razem z bratem."
-      ],
-      "starterCode": [
-        "package main",
-        "",
-        "import \"fmt\"",
-        "",
-        "const wiekBrata = 25",
-        "",
-        "func main() {",
-        "\tvar imię string",
-        "\tfmt.Println(\"Jak masz na imię?\")",
-        "\tfmt.Scanln(&imię)",
-        "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
-        "",
-        "\t// 1. Utwórz zmienną wiek typu int",
-        "\t// 2. Zapytaj o wiek i odczytaj go",
-        "\t// 3. Policz i wypisz, ile macie razem lat",
-        "}"
-      ],
-      "hints": [
-        "Zmienną na liczbę tworzysz tak: `var wiek int`",
-        "Wiek odczytasz tak samo jak imię: `fmt.Scanln(&wiek)`",
-        "Wynik wypisz za pomocą `%d`: `fmt.Printf(\"Razem mamy %d lat!\\n\", razem)`"
-      ],
-      "solution": [
-        "package main",
-        "",
-        "import \"fmt\"",
-        "",
-        "const wiekBrata = 25",
-        "",
-        "func main() {",
-        "\tvar imię string",
-        "\tfmt.Println(\"Jak masz na imię?\")",
-        "\tfmt.Scanln(&imię)",
-        "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
-        "",
-        "\tvar wiek int",
-        "\tfmt.Println(\"A ile masz lat?\")",
-        "\tfmt.Scanln(&wiek)",
-        "",
-        "\trazem := wiek + wiekBrata",
-        "\tfmt.Printf(\"Twój brat ma %d lat, a Ty, %s, masz %d lat.\\n\", wiekBrata, imię, wiek)",
-        "\tfmt.Printf(\"Razem macie %d lat!\\n\", razem)",
-        "}"
-      ],
-      "exampleRun": [
-        "Jak masz na imię?",
-        "> Ala",
-        "Cześć Ala!",
-        "A ile masz lat?",
-        "> 10",
-        "Twój brat ma 25 lat, a Ty, Ala, masz 10 lat.",
-        "Razem macie 35 lat!"
-      ]
+      "title": {
+        "pl": "Ile mamy razem lat?",
+        "en": "How old are we together?",
+        "ru": "Сколько нам вместе лет?"
+      },
+      "explanation": {
+        "pl": [
+          "Zmienne mogą trzymać nie tylko tekst, ale też liczby. Liczby całkowite mają typ `int`.",
+          "",
+          "Stała (`const`) to pudełko, którego zawartości nie można zmienić. Przydaje się na wartości, które się nie zmieniają, np. wiek brata w tym programie.",
+          "",
+          "Liczby możemy dodawać znakiem `+`. Zapis `razem := wiek + wiekBrata` tworzy nową zmienną `razem` i od razu wkłada do niej wynik.",
+          "",
+          "W `fmt.Printf` liczby wstawiamy znaczkiem `%d` (a tekst, jak już wiesz, znaczkiem `%s`)."
+        ],
+        "en": [
+          "Variables can hold not only text but also numbers. Whole numbers have the type `int`.",
+          "",
+          "A constant (`const`) is a box whose content can't change. It's handy for values that stay the same, like your brother's age in this program.",
+          "",
+          "We add numbers with the `+` sign. Writing `total := age + brotherAge` creates a new variable `total` and puts the result in it right away.",
+          "",
+          "In `fmt.Printf`, numbers are inserted with `%d` (and text, as you already know, with `%s`)."
+        ],
+        "ru": [
+          "Переменные могут хранить не только текст, но и числа. Целые числа имеют тип `int`.",
+          "",
+          "Константа (`const`) — это коробка, содержимое которой нельзя изменить. Она удобна для значений, которые не меняются, например возраста брата в этой программе.",
+          "",
+          "Числа складываем знаком `+`. Запись `вместе := возраст + возрастБрата` создаёт новую переменную `вместе` и сразу кладёт в неё результат.",
+          "",
+          "В `fmt.Printf` числа вставляем значком `%d` (а текст, как ты уже знаешь, значком `%s`)."
+        ]
+      },
+      "task": {
+        "pl": [
+          "Zapytaj o imię i o wiek.",
+          "Potem wypisz, ile lat macie razem z bratem."
+        ],
+        "en": [
+          "Ask for a name and an age.",
+          "Then print how old you and your brother are together."
+        ],
+        "ru": [
+          "Спроси имя и возраст.",
+          "Потом выведи, сколько вам с братом лет вместе."
+        ]
+      },
+      "starterCode": {
+        "pl": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "const wiekBrata = 25",
+          "",
+          "func main() {",
+          "\tvar imię string",
+          "\tfmt.Println(\"Jak masz na imię?\")",
+          "\tfmt.Scanln(&imię)",
+          "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
+          "",
+          "\t// 1. Utwórz zmienną wiek typu int",
+          "\t// 2. Zapytaj o wiek i odczytaj go",
+          "\t// 3. Policz i wypisz, ile macie razem lat",
+          "}"
+        ],
+        "en": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "const brotherAge = 25",
+          "",
+          "func main() {",
+          "\tvar name string",
+          "\tfmt.Println(\"What is your name?\")",
+          "\tfmt.Scanln(&name)",
+          "\tfmt.Printf(\"Hi %s!\\n\", name)",
+          "",
+          "\t// 1. Create a variable age of type int",
+          "\t// 2. Ask for the age and read it",
+          "\t// 3. Add up and print how old you are together",
+          "}"
+        ],
+        "ru": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "const возрастБрата = 25",
+          "",
+          "func main() {",
+          "\tvar имя string",
+          "\tfmt.Println(\"Как тебя зовут?\")",
+          "\tfmt.Scanln(&имя)",
+          "\tfmt.Printf(\"Привет, %s!\\n\", имя)",
+          "",
+          "\t// 1. Создай переменную возраст типа int",
+          "\t// 2. Спроси возраст и прочитай его",
+          "\t// 3. Посчитай и выведи сумму ваших возрастов",
+          "}"
+        ]
+      },
+      "hints": {
+        "pl": [
+          "Zmienną na liczbę tworzysz tak: `var wiek int`",
+          "Wiek odczytasz tak samo jak imię: `fmt.Scanln(&wiek)`",
+          "Wynik wypisz za pomocą `%d`: `fmt.Printf(\"Razem macie %d lat!\\n\", razem)`"
+        ],
+        "en": [
+          "You create a variable for a number like this: `var age int`",
+          "Read the age the same way as the name: `fmt.Scanln(&age)`",
+          "Print the result with `%d`: `fmt.Printf(\"Together you are %d years old!\\n\", total)`"
+        ],
+        "ru": [
+          "Переменную для числа создают так: `var возраст int`",
+          "Возраст читается так же, как имя: `fmt.Scanln(&возраст)`",
+          "Выведи результат с помощью `%d`: `fmt.Printf(\"Сумма ваших возрастов: %d!\\n\", вместе)`"
+        ]
+      },
+      "solution": {
+        "pl": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "const wiekBrata = 25",
+          "",
+          "func main() {",
+          "\tvar imię string",
+          "\tfmt.Println(\"Jak masz na imię?\")",
+          "\tfmt.Scanln(&imię)",
+          "\tfmt.Printf(\"Cześć %s!\\n\", imię)",
+          "",
+          "\tvar wiek int",
+          "\tfmt.Println(\"A ile masz lat?\")",
+          "\tfmt.Scanln(&wiek)",
+          "",
+          "\trazem := wiek + wiekBrata",
+          "\tfmt.Printf(\"Twój brat ma %d lat, a Ty, %s, masz %d lat.\\n\", wiekBrata, imię, wiek)",
+          "\tfmt.Printf(\"Razem macie %d lat!\\n\", razem)",
+          "}"
+        ],
+        "en": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "const brotherAge = 25",
+          "",
+          "func main() {",
+          "\tvar name string",
+          "\tfmt.Println(\"What is your name?\")",
+          "\tfmt.Scanln(&name)",
+          "\tfmt.Printf(\"Hi %s!\\n\", name)",
+          "",
+          "\tvar age int",
+          "\tfmt.Println(\"And how old are you?\")",
+          "\tfmt.Scanln(&age)",
+          "",
+          "\ttotal := age + brotherAge",
+          "\tfmt.Printf(\"Your brother is %d years old, and you, %s, are %d.\\n\", brotherAge, name, age)",
+          "\tfmt.Printf(\"Together you are %d years old!\\n\", total)",
+          "}"
+        ],
+        "ru": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "const возрастБрата = 25",
+          "",
+          "func main() {",
+          "\tvar имя string",
+          "\tfmt.Println(\"Как тебя зовут?\")",
+          "\tfmt.Scanln(&имя)",
+          "\tfmt.Printf(\"Привет, %s!\\n\", имя)",
+          "",
+          "\tvar возраст int",
+          "\tfmt.Println(\"А сколько тебе лет?\")",
+          "\tfmt.Scanln(&возраст)",
+          "",
+          "\tвместе := возраст + возрастБрата",
+          "\tfmt.Printf(\"Брату %d, а тебе, %s, %d.\\n\", возрастБрата, имя, возраст)",
+          "\tfmt.Printf(\"Сумма ваших возрастов: %d!\\n\", вместе)",
+          "}"
+        ]
+      },
+      "exampleRun": {
+        "pl": [
+          "Jak masz na imię?",
+          "> Ala",
+          "Cześć Ala!",
+          "A ile masz lat?",
+          "> 10",
+          "Twój brat ma 25 lat, a Ty, Ala, masz 10 lat.",
+          "Razem macie 35 lat!"
+        ],
+        "en": [
+          "What is your name?",
+          "> Alice",
+          "Hi Alice!",
+          "And how old are you?",
+          "> 10",
+          "Your brother is 25 years old, and you, Alice, are 10.",
+          "Together you are 35 years old!"
+        ],
+        "ru": [
+          "Как тебя зовут?",
+          "> Аня",
+          "Привет, Аня!",
+          "А сколько тебе лет?",
+          "> 10",
+          "Брату 25, а тебе, Аня, 10.",
+          "Сумма ваших возрастов: 35!"
+        ]
+      }
     },
     {
       "id": "kalkulator",
-      "title": "Kalkulator",
-      "explanation": [
-        "Czas na prawdziwy kalkulator! Program odczyta dwie liczby i znak działania.",
-        "",
-        "Instrukcja `switch` sprawdza wartość zmiennej i wybiera pasujący przypadek (`case`). Jeśli żaden nie pasuje, wykona się `default`.",
-        "",
-        "Kilka zmiennych tego samego typu możesz utworzyć naraz: `var a, b int`"
-      ],
-      "task": [
-        "Zbuduj kalkulator, który odczyta dwie liczby i znak + albo -.",
-        "Dla + wypisz wynik dodawania, dla - wynik odejmowania, a dla innego znaku napisz: Niepoprawny znak.",
-        "Dla chętnych: dodaj mnożenie (*)."
-      ],
-      "starterCode": [
-        "package main",
-        "",
-        "import \"fmt\"",
-        "",
-        "func main() {",
-        "\tfmt.Println(\"Witaj w kalkulatorze!\")",
-        "\tvar a, b int",
-        "\tfmt.Println(\"Podaj pierwszą liczbę:\")",
-        "\tfmt.Scanln(&a)",
-        "\tfmt.Println(\"Podaj drugą liczbę:\")",
-        "\tfmt.Scanln(&b)",
-        "",
-        "\tfmt.Println(\"Chcesz dodać czy odjąć? (+/-)\")",
-        "\tvar znak string",
-        "\tfmt.Scanln(&znak)",
-        "",
-        "\t// Użyj switch, żeby wybrać działanie",
-        "}"
-      ],
-      "hints": [
-        "Zacznij od: `switch znak {`",
-        "Każdy przypadek wygląda tak: `case \"+\":`, a pod nim polecenie, które wypisze `a+b`.",
-        "Na końcu dodaj `default:` z komunikatem o niepoprawnym znaku i zamknij `switch` nawiasem `}`."
-      ],
-      "solution": [
-        "package main",
-        "",
-        "import \"fmt\"",
-        "",
-        "func main() {",
-        "\tfmt.Println(\"Witaj w kalkulatorze!\")",
-        "\tvar a, b int",
-        "\tfmt.Println(\"Podaj pierwszą liczbę:\")",
-        "\tfmt.Scanln(&a)",
-        "\tfmt.Println(\"Podaj drugą liczbę:\")",
-        "\tfmt.Scanln(&b)",
-        "",
-        "\tfmt.Println(\"Chcesz dodać czy odjąć? (+/-)\")",
-        "\tvar znak string",
-        "\tfmt.Scanln(&znak)",
-        "",
-        "\tswitch znak {",
-        "\tcase \"+\":",
-        "\t\tfmt.Printf(\"Wynik dodawania: %d\\n\", a+b)",
-        "\tcase \"-\":",
-        "\t\tfmt.Printf(\"Wynik odejmowania: %d\\n\", a-b)",
-        "\tdefault:",
-        "\t\tfmt.Println(\"Niepoprawny znak\")",
-        "\t}",
-        "}"
-      ],
-      "exampleRun": [
-        "Witaj w kalkulatorze!",
-        "Podaj pierwszą liczbę:",
-        "> 7",
-        "Podaj drugą liczbę:",
-        "> 5",
-        "Chcesz dodać czy odjąć? (+/-)",
-        "> +",
-        "Wynik dodawania: 12"
-      ]
+      "title": {
+        "pl": "Kalkulator",
+        "en": "Calculator",
+        "ru": "Калькулятор"
+      },
+      "explanation": {
+        "pl": [
+          "Czas na prawdziwy kalkulator! Program odczyta dwie liczby i znak działania.",
+          "",
+          "Instrukcja `switch` sprawdza wartość zmiennej i wybiera pasujący przypadek (`case`). Jeśli żaden nie pasuje, wykona się `default`.",
+          "",
+          "Kilka zmiennych tego samego typu możesz utworzyć naraz: `var a, b int`"
+        ],
+        "en": [
+          "Time for a real calculator! The program reads two numbers and an operation sign.",
+          "",
+          "The `switch` statement checks the value of a variable and picks the matching case (`case`). If none matches, `default` runs.",
+          "",
+          "You can create several variables of the same type at once: `var a, b int`"
+        ],
+        "ru": [
+          "Пора сделать настоящий калькулятор! Программа прочитает два числа и знак действия.",
+          "",
+          "Инструкция `switch` проверяет значение переменной и выбирает подходящий вариант (`case`). Если ни один не подходит, выполнится `default`.",
+          "",
+          "Несколько переменных одного типа можно создать сразу: `var a, b int`"
+        ]
+      },
+      "task": {
+        "pl": [
+          "Zbuduj kalkulator, który odczyta dwie liczby i znak + albo -.",
+          "Dla + wypisz wynik dodawania, dla - wynik odejmowania, a dla innego znaku napisz: Niepoprawny znak.",
+          "Dla chętnych: dodaj mnożenie (*)."
+        ],
+        "en": [
+          "Build a calculator that reads two numbers and a + or - sign.",
+          "For + print the sum, for - the difference, and for any other sign print: Invalid sign.",
+          "Extra challenge: add multiplication (*)."
+        ],
+        "ru": [
+          "Сделай калькулятор, который прочитает два числа и знак + или -.",
+          "Для + выведи результат сложения, для - результат вычитания, а для другого знака напиши: Неверный знак.",
+          "Для желающих: добавь умножение (*)."
+        ]
+      },
+      "starterCode": {
+        "pl": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Witaj w kalkulatorze!\")",
+          "\tvar a, b int",
+          "\tfmt.Println(\"Podaj pierwszą liczbę:\")",
+          "\tfmt.Scanln(&a)",
+          "\tfmt.Println(\"Podaj drugą liczbę:\")",
+          "\tfmt.Scanln(&b)",
+          "",
+          "\tfmt.Println(\"Chcesz dodać czy odjąć? (+/-)\")",
+          "\tvar znak string",
+          "\tfmt.Scanln(&znak)",
+          "",
+          "\t// Użyj switch, żeby wybrać działanie",
+          "}"
+        ],
+        "en": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Welcome to the calculator!\")",
+          "\tvar a, b int",
+          "\tfmt.Println(\"Enter the first number:\")",
+          "\tfmt.Scanln(&a)",
+          "\tfmt.Println(\"Enter the second number:\")",
+          "\tfmt.Scanln(&b)",
+          "",
+          "\tfmt.Println(\"Do you want to add or subtract? (+/-)\")",
+          "\tvar sign string",
+          "\tfmt.Scanln(&sign)",
+          "",
+          "\t// Use switch to choose the operation",
+          "}"
+        ],
+        "ru": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Добро пожаловать в калькулятор!\")",
+          "\tvar a, b int",
+          "\tfmt.Println(\"Введи первое число:\")",
+          "\tfmt.Scanln(&a)",
+          "\tfmt.Println(\"Введи второе число:\")",
+          "\tfmt.Scanln(&b)",
+          "",
+          "\tfmt.Println(\"Сложить или вычесть? (+/-)\")",
+          "\tvar знак string",
+          "\tfmt.Scanln(&знак)",
+          "",
+          "\t// Используй switch, чтобы выбрать действие",
+          "}"
+        ]
+      },
+      "hints": {
+        "pl": [
+          "Zacznij od: `switch znak {`",
+          "Każdy przypadek wygląda tak: `case \"+\":`, a pod nim polecenie, które wypisze `a+b`.",
+          "Na końcu dodaj `default:` z komunikatem o niepoprawnym znaku i zamknij `switch` nawiasem `}`."
+        ],
+        "en": [
+          "Start with: `switch sign {`",
+          "Each case looks like this: `case \"+\":`, with a command below it that prints `a+b`.",
+          "At the end, add `default:` with a message about an invalid sign and close the `switch` with `}`."
+        ],
+        "ru": [
+          "Начни с: `switch знак {`",
+          "Каждый вариант выглядит так: `case \"+\":`, а под ним команда, которая выведет `a+b`.",
+          "В конце добавь `default:` с сообщением о неверном знаке и закрой `switch` скобкой `}`."
+        ]
+      },
+      "solution": {
+        "pl": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Witaj w kalkulatorze!\")",
+          "\tvar a, b int",
+          "\tfmt.Println(\"Podaj pierwszą liczbę:\")",
+          "\tfmt.Scanln(&a)",
+          "\tfmt.Println(\"Podaj drugą liczbę:\")",
+          "\tfmt.Scanln(&b)",
+          "",
+          "\tfmt.Println(\"Chcesz dodać czy odjąć? (+/-)\")",
+          "\tvar znak string",
+          "\tfmt.Scanln(&znak)",
+          "",
+          "\tswitch znak {",
+          "\tcase \"+\":",
+          "\t\tfmt.Printf(\"Wynik dodawania: %d\\n\", a+b)",
+          "\tcase \"-\":",
+          "\t\tfmt.Printf(\"Wynik odejmowania: %d\\n\", a-b)",
+          "\tdefault:",
+          "\t\tfmt.Println(\"Niepoprawny znak\")",
+          "\t}",
+          "}"
+        ],
+        "en": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Welcome to the calculator!\")",
+          "\tvar a, b int",
+          "\tfmt.Println(\"Enter the first number:\")",
+          "\tfmt.Scanln(&a)",
+          "\tfmt.Println(\"Enter the second number:\")",
+          "\tfmt.Scanln(&b)",
+          "",
+          "\tfmt.Println(\"Do you want to add or subtract? (+/-)\")",
+          "\tvar sign string",
+          "\tfmt.Scanln(&sign)",
+          "",
+          "\tswitch sign {",
+          "\tcase \"+\":",
+          "\t\tfmt.Printf(\"Sum: %d\\n\", a+b)",
+          "\tcase \"-\":",
+          "\t\tfmt.Printf(\"Difference: %d\\n\", a-b)",
+          "\tdefault:",
+          "\t\tfmt.Println(\"Invalid sign\")",
+          "\t}",
+          "}"
+        ],
+        "ru": [
+          "package main",
+          "",
+          "import \"fmt\"",
+          "",
+          "func main() {",
+          "\tfmt.Println(\"Добро пожаловать в калькулятор!\")",
+          "\tvar a, b int",
+          "\tfmt.Println(\"Введи первое число:\")",
+          "\tfmt.Scanln(&a)",
+          "\tfmt.Println(\"Введи второе число:\")",
+          "\tfmt.Scanln(&b)",
+          "",
+          "\tfmt.Println(\"Сложить или вычесть? (+/-)\")",
+          "\tvar знак string",
+          "\tfmt.Scanln(&знак)",
+          "",
+          "\tswitch знак {",
+          "\tcase \"+\":",
+          "\t\tfmt.Printf(\"Результат сложения: %d\\n\", a+b)",
+          "\tcase \"-\":",
+          "\t\tfmt.Printf(\"Результат вычитания: %d\\n\", a-b)",
+          "\tdefault:",
+          "\t\tfmt.Println(\"Неверный знак\")",
+          "\t}",
+          "}"
+        ]
+      },
+      "exampleRun": {
+        "pl": [
+          "Witaj w kalkulatorze!",
+          "Podaj pierwszą liczbę:",
+          "> 7",
+          "Podaj drugą liczbę:",
+          "> 5",
+          "Chcesz dodać czy odjąć? (+/-)",
+          "> +",
+          "Wynik dodawania: 12"
+        ],
+        "en": [
+          "Welcome to the calculator!",
+          "Enter the first number:",
+          "> 7",
+          "Enter the second number:",
+          "> 5",
+          "Do you want to add or subtract? (+/-)",
+          "> +",
+          "Sum: 12"
+        ],
+        "ru": [
+          "Добро пожаловать в калькулятор!",
+          "Введи первое число:",
+          "> 7",
+          "Введи второе число:",
+          "> 5",
+          "Сложить или вычесть? (+/-)",
+          "> +",
+          "Результат сложения: 12"
+        ]
+      }
     }
   ]
 }

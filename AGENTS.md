@@ -30,6 +30,9 @@ mandatory. Read the linked guideline before working in its area.
   (ADR-0016), stored with `shared_preferences` behind
   `CourseStorageService` (ADR-0017). Format: `docs/courses/README.md`.
   The UI is language-agnostic.
+- Course texts are `Localized<T>` (ADR-0020): resolve them with
+  `contentLanguageOf(context, course)`, and wrap course screens in
+  `ContentLanguageScope`, so a screen never mixes two languages.
 - Colors behind text come from a `ColorPair`; `contrast_test.dart`
   enforces WCAG AA (ADR-0018).
 - After changing a `freezed`/`json_serializable` model, run

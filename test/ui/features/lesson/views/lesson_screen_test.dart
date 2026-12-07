@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_go/domain/models/course.dart';
 import 'package:learning_go/ui/features/lesson/view_models/lesson_view_model.dart';
 import 'package:learning_go/ui/features/lesson/views/lesson_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,11 +11,13 @@ import '../../../../../testing/test_app.dart';
 void main() {
   Future<LessonViewModel> pumpLesson(
     WidgetTester tester,
-    String lessonId,
-  ) async {
+    String lessonId, {
+    Course course = testCourse,
+    Locale locale = const Locale('en'),
+  }) async {
     final viewModel = LessonViewModel(
-      courseRepository: FakeCourseRepository(courses: [testCourse]),
-      courseId: testCourse.id,
+      courseRepository: FakeCourseRepository(courses: [course]),
+      courseId: course.id,
       lessonId: lessonId,
     );
     await viewModel.load();
@@ -22,7 +25,9 @@ void main() {
     tester.view.physicalSize = const Size(1200, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(testApp(LessonScreen(viewModel: viewModel)));
+    await tester.pumpWidget(
+      testApp(LessonScreen(viewModel: viewModel), locale: locale),
+    );
     return viewModel;
   }
 
@@ -82,5 +87,34 @@ void main() {
     await pumpLesson(tester, 'missing');
 
     expect(find.text('This lesson could not be found.'), findsOneWidget);
+  });
+
+  group('one language per screen (ADR-0020)', () {
+    testWidgets('shows content and labels in the app language', (tester) async {
+      await pumpLesson(
+        tester,
+        'only',
+        course: polishRussianCourse,
+        locale: const Locale('ru'),
+      );
+      await tester.tap(find.text('Показать подсказку'));
+      await tester.pump();
+
+      expect(find.text('Урок'), findsOneWidget);
+      expect(find.text('Твоё задание'), findsOneWidget);
+      expect(find.text('Задание'), findsOneWidget);
+      expect(find.text('Подсказка'), findsOneWidget);
+      expect(find.text('Zadanie'), findsNothing);
+    });
+
+    testWidgets('switches labels to the course language when the course '
+        'lacks the app language', (tester) async {
+      await pumpLesson(tester, 'only', course: polishRussianCourse);
+
+      expect(find.text('Zadanie'), findsOneWidget);
+      expect(find.text('Twoje zadanie'), findsOneWidget);
+      expect(find.text('Your task'), findsNothing);
+      expect(find.text('Lekcja 1 z 1'), findsOneWidget);
+    });
   });
 }

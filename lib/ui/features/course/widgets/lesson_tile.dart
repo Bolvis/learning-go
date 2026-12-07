@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../domain/models/lesson.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/color_pair.dart';
 
@@ -8,15 +7,15 @@ import '../../../core/theme/color_pair.dart';
 class LessonTile extends StatelessWidget {
   /// Creates the tile.
   const LessonTile({
-    required this.lesson,
+    required this.title,
     required this.number,
     required this.accent,
     required this.onTap,
     super.key,
   });
 
-  /// The lesson shown.
-  final Lesson lesson;
+  /// The lesson's title, in the course's display language.
+  final String title;
 
   /// 1-based position in the course.
   final int number;
@@ -47,7 +46,7 @@ class LessonTile extends StatelessWidget {
           ),
         ),
         title: Text(
-          lesson.title,
+          title,
           style: Theme.of(context).textTheme.titleMedium
               ?.copyWith(fontWeight: FontWeight.w700),
         ),

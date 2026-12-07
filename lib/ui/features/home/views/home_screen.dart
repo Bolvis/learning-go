@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../domain/models/course.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../routing/routes.dart';
+import '../../../core/content_language.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/widgets/content_width.dart';
 import '../../../core/widgets/error_view.dart';
@@ -36,7 +37,9 @@ class HomeScreen extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppLocalizations.of(context).courseImported(course.title),
+              AppLocalizations.of(context).courseImported(
+                course.title.resolve(contentLanguageOf(context, course)),
+              ),
             ),
           ),
         );
@@ -53,7 +56,9 @@ class HomeScreen extends StatelessWidget {
   Future<void> _confirmDelete(BuildContext context, Course course) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => DeleteCourseDialog(courseTitle: course.title),
+      builder: (context) => DeleteCourseDialog(
+        courseTitle: course.title.resolve(contentLanguageOf(context, course)),
+      ),
     );
     if (confirmed ?? false) {
       await viewModel.deleteCourse(course.id);

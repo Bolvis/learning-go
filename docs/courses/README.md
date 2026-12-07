@@ -56,14 +56,17 @@ and change it.
 | ----- | -------- | ---------- |
 | `schemaVersion` | yes | Always `1` for now. |
 | `id` | yes | Lowercase letters, digits and dashes, e.g. `go-basics`. **Importing a file with the same `id` replaces the old course**, so you can fix a course and send it again. |
-| `title` | yes | Shown on the course card. |
+| `languages` | no | Languages the course is fully translated into, preferred first, e.g. `["pl", "en", "ru"]`. See [Translating a course](#translating-a-course). |
+| `title` | yes | Text (translatable) shown on the course card. |
 | `programmingLanguage` | yes | e.g. `go`. |
-| `description` | no | Text (see below) shown on the course card. |
+| `description` | no | Text (translatable) shown on the course card. |
 | `author` | no | Your name. |
 | `lessons` | yes | At least one lesson, in order. |
 | `$schema` | no | Lets editors check the file (see below); the app ignores it. |
 
 ## Lesson fields
+
+Every field except `id` can be translated.
 
 | Field | Required | What it is |
 | ----- | -------- | ---------- |
@@ -85,6 +88,35 @@ and change it.
   ``"Use `fmt.Println` to print."``.
 - Inside JSON strings, write `\"` for a quote and `\\n` to show `\n`
   literally (for example in `Printf` explanations).
+
+## Translating a course
+
+Any translatable field can hold a **translation object** instead of its
+usual value: language codes as keys, the usual value for each language.
+
+```json
+"title": { "pl": "Cześć, świecie!", "en": "Hello, world!", "ru": "Привет, мир!" },
+"hints": {
+  "pl": ["Użyj `fmt.Println`."],
+  "en": ["Use `fmt.Println`."],
+  "ru": ["Используй `fmt.Println`."]
+}
+```
+
+- Translate the **code** too (`starterCode`, `solution`, `exampleRun`):
+  comments, printed text and even variable names are language.
+- Add `"languages": ["pl", "en", "ru"]` at the top. The app then **checks
+  that every translated field has every listed language** and refuses an
+  incomplete file, so the learner never sees half-translated screens.
+- Fields that are the same in every language (for example code without
+  comments) can stay a plain value.
+- The app shows the course in the app's language if the course has it,
+  otherwise in the first language of `languages`.
+
+The example course,
+[`assets/courses/go-basics.json`](../../assets/courses/go-basics.json),
+is fully translated into Polish, English and Russian. See
+[ADR-0020](../adr/0020-multilingual-course-files.md) for the reasoning.
 
 ## Checking a file before sending it
 

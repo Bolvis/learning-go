@@ -17,6 +17,8 @@ void main() {
     switch (result) {
       case Ok(value: final course):
         expect(course.lessons, hasLength(4));
+        // The parser has checked every field has all of these (ADR-0020).
+        expect(course.languages, ['pl', 'en', 'ru']);
       case Err(:final error):
         fail('The example course is invalid: $error');
     }

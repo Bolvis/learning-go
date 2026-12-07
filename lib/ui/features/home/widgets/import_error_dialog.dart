@@ -77,6 +77,10 @@ class ImportErrorDialog extends StatelessWidget {
       CourseFormatProblem.noLessons => strings.courseErrorNoLessons,
       CourseFormatProblem.duplicateLessonId =>
         strings.courseErrorDuplicateLessonId(value),
+      CourseFormatProblem.invalidLanguageCode =>
+        strings.courseErrorInvalidLanguageCode(value),
+      CourseFormatProblem.missingTranslation =>
+        strings.courseErrorMissingTranslation(field, value),
     };
   }
 }

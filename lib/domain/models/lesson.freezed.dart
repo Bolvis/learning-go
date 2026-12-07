@@ -15,11 +15,11 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Lesson {
 
- String get id; String get title; String get explanation; String get task;/// Code the learner starts from. Empty when there is none.
- String get starterCode;/// Hints, meant to be revealed one at a time.
- List<String> get hints;/// Example solution. Empty when the course provides none.
- String get solution;/// What running a correct program looks like.
- List<TerminalLine> get exampleRun;
+ String get id; Localized<String> get title; Localized<String> get explanation; Localized<String> get task;/// Code the learner starts from. Empty when there is none.
+ Localized<String> get starterCode;/// Hints, meant to be revealed one at a time.
+ Localized<List<String>> get hints;/// Example solution. Empty when the course provides none.
+ Localized<String> get solution;/// What running a correct program looks like.
+ Localized<List<TerminalLine>> get exampleRun;
 /// Create a copy of Lesson
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,14 +31,14 @@ $LessonCopyWith<Lesson> get copyWith => _$LessonCopyWithImpl<Lesson>(this as Les
 @override
 bool operator ==(Object other) {
   final _this = this as Lesson;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Lesson&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.explanation, _this.explanation) || other.explanation == _this.explanation)&&(identical(other.task, _this.task) || other.task == _this.task)&&(identical(other.starterCode, _this.starterCode) || other.starterCode == _this.starterCode)&&const DeepCollectionEquality().equals(other.hints, _this.hints)&&(identical(other.solution, _this.solution) || other.solution == _this.solution)&&const DeepCollectionEquality().equals(other.exampleRun, _this.exampleRun));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Lesson&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.explanation, _this.explanation) || other.explanation == _this.explanation)&&(identical(other.task, _this.task) || other.task == _this.task)&&(identical(other.starterCode, _this.starterCode) || other.starterCode == _this.starterCode)&&(identical(other.hints, _this.hints) || other.hints == _this.hints)&&(identical(other.solution, _this.solution) || other.solution == _this.solution)&&(identical(other.exampleRun, _this.exampleRun) || other.exampleRun == _this.exampleRun));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Lesson;
-  return Object.hash(runtimeType,_this.id,_this.title,_this.explanation,_this.task,_this.starterCode,const DeepCollectionEquality().hash(_this.hints),_this.solution,const DeepCollectionEquality().hash(_this.exampleRun));
+  return Object.hash(runtimeType,_this.id,_this.title,_this.explanation,_this.task,_this.starterCode,_this.hints,_this.solution,_this.exampleRun);
 }
 
 @override
@@ -55,11 +55,11 @@ abstract mixin class $LessonCopyWith<$Res>  {
   factory $LessonCopyWith(Lesson value, $Res Function(Lesson) _then) = _$LessonCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, String explanation, String task, String starterCode, List<String> hints, String solution, List<TerminalLine> exampleRun
+ String id, Localized<String> title, Localized<String> explanation, Localized<String> task, Localized<String> starterCode, Localized<List<String>> hints, Localized<String> solution, Localized<List<TerminalLine>> exampleRun
 });
 
 
-
+$LocalizedCopyWith<String, $Res> get title;$LocalizedCopyWith<String, $Res> get explanation;$LocalizedCopyWith<String, $Res> get task;$LocalizedCopyWith<String, $Res> get starterCode;$LocalizedCopyWith<List<String>, $Res> get hints;$LocalizedCopyWith<String, $Res> get solution;$LocalizedCopyWith<List<TerminalLine>, $Res> get exampleRun;
 
 }
 /// @nodoc
@@ -76,16 +76,79 @@ class _$LessonCopyWithImpl<$Res>
   return _then(Lesson(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,explanation: null == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
-as String,task: null == task ? _self.task : task // ignore: cast_nullable_to_non_nullable
-as String,starterCode: null == starterCode ? _self.starterCode : starterCode // ignore: cast_nullable_to_non_nullable
-as String,hints: null == hints ? _self.hints : hints // ignore: cast_nullable_to_non_nullable
-as List<String>,solution: null == solution ? _self.solution : solution // ignore: cast_nullable_to_non_nullable
-as String,exampleRun: null == exampleRun ? _self.exampleRun : exampleRun // ignore: cast_nullable_to_non_nullable
-as List<TerminalLine>,
+as Localized<String>,explanation: null == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
+as Localized<String>,task: null == task ? _self.task : task // ignore: cast_nullable_to_non_nullable
+as Localized<String>,starterCode: null == starterCode ? _self.starterCode : starterCode // ignore: cast_nullable_to_non_nullable
+as Localized<String>,hints: null == hints ? _self.hints : hints // ignore: cast_nullable_to_non_nullable
+as Localized<List<String>>,solution: null == solution ? _self.solution : solution // ignore: cast_nullable_to_non_nullable
+as Localized<String>,exampleRun: null == exampleRun ? _self.exampleRun : exampleRun // ignore: cast_nullable_to_non_nullable
+as Localized<List<TerminalLine>>,
   ));
 }
-
+/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get title {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.title, (value) {
+    return _then(_self.copyWith(title: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get explanation {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.explanation, (value) {
+    return _then(_self.copyWith(explanation: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get task {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.task, (value) {
+    return _then(_self.copyWith(task: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get starterCode {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.starterCode, (value) {
+    return _then(_self.copyWith(starterCode: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<List<String>, $Res> get hints {
+  
+  return $LocalizedCopyWith<List<String>, $Res>(_self.hints, (value) {
+    return _then(_self.copyWith(hints: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get solution {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.solution, (value) {
+    return _then(_self.copyWith(solution: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<List<TerminalLine>, $Res> get exampleRun {
+  
+  return $LocalizedCopyWith<List<TerminalLine>, $Res>(_self.exampleRun, (value) {
+    return _then(_self.copyWith(exampleRun: value));
+  });
+}
 }
 
 
@@ -167,7 +230,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String explanation,  String task,  String starterCode,  List<String> hints,  String solution,  List<TerminalLine> exampleRun)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Localized<String> title,  Localized<String> explanation,  Localized<String> task,  Localized<String> starterCode,  Localized<List<String>> hints,  Localized<String> solution,  Localized<List<TerminalLine>> exampleRun)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Lesson() when $default != null:
 return $default(_that.id,_that.title,_that.explanation,_that.task,_that.starterCode,_that.hints,_that.solution,_that.exampleRun);case _:
@@ -188,7 +251,7 @@ return $default(_that.id,_that.title,_that.explanation,_that.task,_that.starterC
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String explanation,  String task,  String starterCode,  List<String> hints,  String solution,  List<TerminalLine> exampleRun)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Localized<String> title,  Localized<String> explanation,  Localized<String> task,  Localized<String> starterCode,  Localized<List<String>> hints,  Localized<String> solution,  Localized<List<TerminalLine>> exampleRun)  $default,) {final _that = this;
 switch (_that) {
 case _Lesson():
 return $default(_that.id,_that.title,_that.explanation,_that.task,_that.starterCode,_that.hints,_that.solution,_that.exampleRun);case _:
@@ -208,7 +271,7 @@ return $default(_that.id,_that.title,_that.explanation,_that.task,_that.starterC
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String explanation,  String task,  String starterCode,  List<String> hints,  String solution,  List<TerminalLine> exampleRun)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Localized<String> title,  Localized<String> explanation,  Localized<String> task,  Localized<String> starterCode,  Localized<List<String>> hints,  Localized<String> solution,  Localized<List<TerminalLine>> exampleRun)?  $default,) {final _that = this;
 switch (_that) {
 case _Lesson() when $default != null:
 return $default(_that.id,_that.title,_that.explanation,_that.task,_that.starterCode,_that.hints,_that.solution,_that.exampleRun);case _:
@@ -223,35 +286,21 @@ return $default(_that.id,_that.title,_that.explanation,_that.task,_that.starterC
 
 
 class _Lesson implements Lesson {
-  const _Lesson({required this.id, required this.title, required this.explanation, required this.task, required this.starterCode, required  List<String> hints, required this.solution, required  List<TerminalLine> exampleRun}): _hints = hints,_exampleRun = exampleRun;
+  const _Lesson({required this.id, required this.title, required this.explanation, required this.task, required this.starterCode, required this.hints, required this.solution, required this.exampleRun});
   
 
 @override final  String id;
-@override final  String title;
-@override final  String explanation;
-@override final  String task;
+@override final  Localized<String> title;
+@override final  Localized<String> explanation;
+@override final  Localized<String> task;
 /// Code the learner starts from. Empty when there is none.
-@override final  String starterCode;
+@override final  Localized<String> starterCode;
 /// Hints, meant to be revealed one at a time.
- final  List<String> _hints;
-/// Hints, meant to be revealed one at a time.
-@override List<String> get hints {
-  if (_hints is EqualUnmodifiableListView) return _hints;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_hints);
-}
-
+@override final  Localized<List<String>> hints;
 /// Example solution. Empty when the course provides none.
-@override final  String solution;
+@override final  Localized<String> solution;
 /// What running a correct program looks like.
- final  List<TerminalLine> _exampleRun;
-/// What running a correct program looks like.
-@override List<TerminalLine> get exampleRun {
-  if (_exampleRun is EqualUnmodifiableListView) return _exampleRun;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_exampleRun);
-}
-
+@override final  Localized<List<TerminalLine>> exampleRun;
 
 /// Create a copy of Lesson
 /// with the given fields replaced by the non-null parameter values.
@@ -263,13 +312,13 @@ _$LessonCopyWith<_Lesson> get copyWith => __$LessonCopyWithImpl<_Lesson>(this, _
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Lesson&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.task, task) || other.task == task)&&(identical(other.starterCode, starterCode) || other.starterCode == starterCode)&&const DeepCollectionEquality().equals(other.hints, _hints)&&(identical(other.solution, solution) || other.solution == solution)&&const DeepCollectionEquality().equals(other.exampleRun, _exampleRun));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Lesson&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.task, task) || other.task == task)&&(identical(other.starterCode, starterCode) || other.starterCode == starterCode)&&(identical(other.hints, hints) || other.hints == hints)&&(identical(other.solution, solution) || other.solution == solution)&&(identical(other.exampleRun, exampleRun) || other.exampleRun == exampleRun));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,title,explanation,task,starterCode,const DeepCollectionEquality().hash(_hints),solution,const DeepCollectionEquality().hash(_exampleRun));
+    return Object.hash(runtimeType,id,title,explanation,task,starterCode,hints,solution,exampleRun);
 }
 
 @override
@@ -285,11 +334,11 @@ abstract mixin class _$LessonCopyWith<$Res> implements $LessonCopyWith<$Res> {
   factory _$LessonCopyWith(_Lesson value, $Res Function(_Lesson) _then) = __$LessonCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, String explanation, String task, String starterCode, List<String> hints, String solution, List<TerminalLine> exampleRun
+ String id, Localized<String> title, Localized<String> explanation, Localized<String> task, Localized<String> starterCode, Localized<List<String>> hints, Localized<String> solution, Localized<List<TerminalLine>> exampleRun
 });
 
 
-
+@override $LocalizedCopyWith<String, $Res> get title;@override $LocalizedCopyWith<String, $Res> get explanation;@override $LocalizedCopyWith<String, $Res> get task;@override $LocalizedCopyWith<String, $Res> get starterCode;@override $LocalizedCopyWith<List<String>, $Res> get hints;@override $LocalizedCopyWith<String, $Res> get solution;@override $LocalizedCopyWith<List<TerminalLine>, $Res> get exampleRun;
 
 }
 /// @nodoc
@@ -306,17 +355,80 @@ class __$LessonCopyWithImpl<$Res>
   return _then(_Lesson(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,explanation: null == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
-as String,task: null == task ? _self.task : task // ignore: cast_nullable_to_non_nullable
-as String,starterCode: null == starterCode ? _self.starterCode : starterCode // ignore: cast_nullable_to_non_nullable
-as String,hints: null == hints ? _self._hints : hints // ignore: cast_nullable_to_non_nullable
-as List<String>,solution: null == solution ? _self.solution : solution // ignore: cast_nullable_to_non_nullable
-as String,exampleRun: null == exampleRun ? _self._exampleRun : exampleRun // ignore: cast_nullable_to_non_nullable
-as List<TerminalLine>,
+as Localized<String>,explanation: null == explanation ? _self.explanation : explanation // ignore: cast_nullable_to_non_nullable
+as Localized<String>,task: null == task ? _self.task : task // ignore: cast_nullable_to_non_nullable
+as Localized<String>,starterCode: null == starterCode ? _self.starterCode : starterCode // ignore: cast_nullable_to_non_nullable
+as Localized<String>,hints: null == hints ? _self.hints : hints // ignore: cast_nullable_to_non_nullable
+as Localized<List<String>>,solution: null == solution ? _self.solution : solution // ignore: cast_nullable_to_non_nullable
+as Localized<String>,exampleRun: null == exampleRun ? _self.exampleRun : exampleRun // ignore: cast_nullable_to_non_nullable
+as Localized<List<TerminalLine>>,
   ));
 }
 
-
+/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get title {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.title, (value) {
+    return _then(_self.copyWith(title: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get explanation {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.explanation, (value) {
+    return _then(_self.copyWith(explanation: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get task {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.task, (value) {
+    return _then(_self.copyWith(task: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get starterCode {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.starterCode, (value) {
+    return _then(_self.copyWith(starterCode: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<List<String>, $Res> get hints {
+  
+  return $LocalizedCopyWith<List<String>, $Res>(_self.hints, (value) {
+    return _then(_self.copyWith(hints: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<String, $Res> get solution {
+  
+  return $LocalizedCopyWith<String, $Res>(_self.solution, (value) {
+    return _then(_self.copyWith(solution: value));
+  });
+}/// Create a copy of Lesson
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LocalizedCopyWith<List<TerminalLine>, $Res> get exampleRun {
+  
+  return $LocalizedCopyWith<List<TerminalLine>, $Res>(_self.exampleRun, (value) {
+    return _then(_self.copyWith(exampleRun: value));
+  });
+}
 }
 
 // dart format on

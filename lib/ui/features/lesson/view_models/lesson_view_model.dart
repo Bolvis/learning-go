@@ -48,8 +48,16 @@ class LessonViewModel extends ChangeNotifier {
   /// How many hints are visible.
   int get revealedHintCount => _revealedHintCount;
 
-  /// Whether another hint can be revealed.
-  bool get canRevealHint => _revealedHintCount < (lesson?.hints.length ?? 0);
+  /// Whether another hint can be revealed, in the language with the most
+  /// hints. Views show at most as many hints as their language has.
+  bool get canRevealHint {
+    final translations = lesson?.hints.values.values ?? const <List<String>>[];
+    final mostHints = translations.fold(
+      0,
+      (most, hints) => hints.length > most ? hints.length : most,
+    );
+    return _revealedHintCount < mostHints;
+  }
 
   bool _isSolutionVisible = false;
 

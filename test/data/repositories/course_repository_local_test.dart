@@ -46,7 +46,10 @@ void main() {
     expect((imported as Ok<Course?>).value?.id, 'test-course');
     // A new repository simulates the next app start.
     final courses = await createRepository().getCourses();
-    expect((courses as Ok<List<Course>>).value.single.title, 'Test course');
+    expect(
+      (courses as Ok<List<Course>>).value.single.title.resolve('en'),
+      'Test course',
+    );
   });
 
   test('does not store an invalid file', () async {

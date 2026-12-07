@@ -30,6 +30,13 @@ enum CourseFormatProblem {
 
   /// Two lessons share an id; see [CourseFormatException.value].
   duplicateLessonId,
+
+  /// A language code is not valid; see [CourseFormatException.value].
+  invalidLanguageCode,
+
+  /// A field lacks a translation into one of the course's declared
+  /// `languages`; the language is [CourseFormatException.value].
+  missingTranslation,
 }
 
 /// The error of a `Result` when a course file is not valid (ADR-0016).

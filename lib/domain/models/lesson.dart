@@ -1,29 +1,31 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'localized.dart';
 import 'terminal_line.dart';
 
 part 'lesson.freezed.dart';
 
-/// A single lesson of a [Course]: explanation, task and supporting code.
+/// A single lesson of a course: explanation, task and supporting code.
+/// Every text may be translated (ADR-0020).
 @freezed
 abstract class Lesson with _$Lesson {
   /// Creates a lesson.
   const factory Lesson({
     required String id,
-    required String title,
-    required String explanation,
-    required String task,
+    required Localized<String> title,
+    required Localized<String> explanation,
+    required Localized<String> task,
 
     /// Code the learner starts from. Empty when there is none.
-    required String starterCode,
+    required Localized<String> starterCode,
 
     /// Hints, meant to be revealed one at a time.
-    required List<String> hints,
+    required Localized<List<String>> hints,
 
     /// Example solution. Empty when the course provides none.
-    required String solution,
+    required Localized<String> solution,
 
     /// What running a correct program looks like.
-    required List<TerminalLine> exampleRun,
+    required Localized<List<TerminalLine>> exampleRun,
   }) = _Lesson;
 }

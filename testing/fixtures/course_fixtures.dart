@@ -1,8 +1,10 @@
 import 'package:learning_go/domain/models/course.dart';
 import 'package:learning_go/domain/models/lesson.dart';
+import 'package:learning_go/domain/models/localized.dart';
 import 'package:learning_go/domain/models/terminal_line.dart';
 
-/// A small valid course file, using both string and line-array text.
+/// A small valid single-language course file, using both string and
+/// line-array text.
 const String validCourseJson = '''
 {
   "\$schema": "ignored",
@@ -32,46 +34,99 @@ const String validCourseJson = '''
 }
 ''';
 
+/// A course file translated into Polish and English.
+const String multilingualCourseJson = '''
+{
+  "schemaVersion": 1,
+  "id": "bilingual",
+  "languages": ["pl", "en"],
+  "title": {"pl": "Kurs", "en": "Course"},
+  "programmingLanguage": "go",
+  "lessons": [
+    {
+      "id": "hello",
+      "title": {"pl": "Cześć", "en": "Hello"},
+      "explanation": {"pl": ["Wyjaśnienie."], "en": "Explanation."},
+      "task": {"pl": "Zadanie.", "en": "Task."},
+      "starterCode": "package main",
+      "hints": {"pl": ["Podpowiedź"], "en": ["Hint", "Second hint"]},
+      "exampleRun": {"pl": ["Imię?", "> Ala"], "en": ["Name?", "> Alice"]}
+    }
+  ]
+}
+''';
+
 /// A course with three lessons; the middle one has hints and a solution.
 const Course testCourse = Course(
   id: 'test-course',
-  title: 'Test course',
-  description: 'A course for tests.',
+  title: Localized({'': 'Test course'}),
+  description: Localized({'': 'A course for tests.'}),
   programmingLanguage: 'go',
   author: 'Tester',
+  languages: [],
   lessons: [
     Lesson(
       id: 'one',
-      title: 'Lesson one',
-      explanation: 'First explanation.',
-      task: 'First task.',
-      starterCode: '',
-      hints: [],
-      solution: '',
-      exampleRun: [],
+      title: Localized({'': 'Lesson one'}),
+      explanation: Localized({'': 'First explanation.'}),
+      task: Localized({'': 'First task.'}),
+      starterCode: Localized({'': ''}),
+      hints: Localized({'': []}),
+      solution: Localized({'': ''}),
+      exampleRun: Localized({'': []}),
     ),
     Lesson(
       id: 'two',
-      title: 'Lesson two',
-      explanation: 'Second explanation.',
-      task: 'Second task.',
-      starterCode: 'package main',
-      hints: ['Hint one', 'Hint two'],
-      solution: 'func main() {}',
-      exampleRun: [
-        TerminalLine(text: 'Name?', isInput: false),
-        TerminalLine(text: 'Ala', isInput: true),
-      ],
+      title: Localized({'': 'Lesson two'}),
+      explanation: Localized({'': 'Second explanation.'}),
+      task: Localized({'': 'Second task.'}),
+      starterCode: Localized({'': 'package main'}),
+      hints: Localized({
+        '': ['Hint one', 'Hint two'],
+      }),
+      solution: Localized({'': 'func main() {}'}),
+      exampleRun: Localized({
+        '': [
+          TerminalLine(text: 'Name?', isInput: false),
+          TerminalLine(text: 'Ala', isInput: true),
+        ],
+      }),
     ),
     Lesson(
       id: 'three',
-      title: 'Lesson three',
-      explanation: 'Third explanation.',
-      task: 'Third task.',
-      starterCode: '',
-      hints: [],
-      solution: '',
-      exampleRun: [],
+      title: Localized({'': 'Lesson three'}),
+      explanation: Localized({'': 'Third explanation.'}),
+      task: Localized({'': 'Third task.'}),
+      starterCode: Localized({'': ''}),
+      hints: Localized({'': []}),
+      solution: Localized({'': ''}),
+      exampleRun: Localized({'': []}),
+    ),
+  ],
+);
+
+/// A one-lesson course in Polish and Russian (no English), to test that
+/// every screen shows exactly one language.
+const Course polishRussianCourse = Course(
+  id: 'pl-ru',
+  title: Localized({'pl': 'Kurs polski', 'ru': 'Русский курс'}),
+  description: Localized({'pl': 'Opis', 'ru': 'Описание'}),
+  programmingLanguage: 'go',
+  author: '',
+  languages: ['pl', 'ru'],
+  lessons: [
+    Lesson(
+      id: 'only',
+      title: Localized({'pl': 'Lekcja', 'ru': 'Урок'}),
+      explanation: Localized({'pl': 'Wyjaśnienie', 'ru': 'Объяснение'}),
+      task: Localized({'pl': 'Zadanie', 'ru': 'Задание'}),
+      starterCode: Localized({'': ''}),
+      hints: Localized({
+        'pl': ['Podpowiedź'],
+        'ru': ['Подсказка'],
+      }),
+      solution: Localized({'': ''}),
+      exampleRun: Localized({'': []}),
     ),
   ],
 );

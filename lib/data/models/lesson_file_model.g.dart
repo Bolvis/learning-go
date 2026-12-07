@@ -16,32 +16,39 @@ LessonFileModel _$LessonFileModelFromJson(
   );
   final val = LessonFileModel(
     id: $checkedConvert('id', (v) => v as String),
-    title: $checkedConvert('title', (v) => v as String),
+    title: $checkedConvert(
+      'title',
+      (v) => const LocalizedTextConverter().fromJson(v as Object),
+    ),
     explanation: $checkedConvert(
       'explanation',
-      (v) => const MultilineTextConverter().fromJson(v as Object),
+      (v) => const LocalizedTextConverter().fromJson(v as Object),
     ),
     task: $checkedConvert(
       'task',
-      (v) => const MultilineTextConverter().fromJson(v as Object),
+      (v) => const LocalizedTextConverter().fromJson(v as Object),
     ),
     starterCode: $checkedConvert(
       'starterCode',
       (v) =>
-          v == null ? '' : const MultilineTextConverter().fromJson(v as Object),
+          v == null ? {} : const LocalizedTextConverter().fromJson(v as Object),
     ),
     hints: $checkedConvert(
       'hints',
-      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      (v) => v == null
+          ? {}
+          : const LocalizedLinesConverter().fromJson(v as Object),
     ),
     solution: $checkedConvert(
       'solution',
       (v) =>
-          v == null ? '' : const MultilineTextConverter().fromJson(v as Object),
+          v == null ? {} : const LocalizedTextConverter().fromJson(v as Object),
     ),
     exampleRun: $checkedConvert(
       'exampleRun',
-      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+      (v) => v == null
+          ? {}
+          : const LocalizedLinesConverter().fromJson(v as Object),
     ),
   );
   return val;

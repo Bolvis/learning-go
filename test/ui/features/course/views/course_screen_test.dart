@@ -16,7 +16,7 @@ void main() {
 
     await tester.pumpWidget(testApp(CourseScreen(viewModel: viewModel)));
 
-    expect(find.text(testCourse.title), findsOneWidget);
+    expect(find.text('Test course'), findsOneWidget);
     expect(find.text('Lessons'), findsOneWidget);
     expect(find.text('Lesson two'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
@@ -32,5 +32,21 @@ void main() {
     await tester.pumpWidget(testApp(CourseScreen(viewModel: viewModel)));
 
     expect(find.text('This course could not be found.'), findsOneWidget);
+  });
+
+  testWidgets('uses the course language for labels when needed', (
+    tester,
+  ) async {
+    final viewModel = CourseViewModel(
+      courseRepository: FakeCourseRepository(courses: [polishRussianCourse]),
+      courseId: polishRussianCourse.id,
+    );
+    await viewModel.load();
+
+    await tester.pumpWidget(testApp(CourseScreen(viewModel: viewModel)));
+
+    expect(find.text('Kurs polski'), findsOneWidget);
+    expect(find.text('Lekcje'), findsOneWidget);
+    expect(find.text('Lessons'), findsNothing);
   });
 }

@@ -1,10 +1,13 @@
 import 'package:json_annotation/json_annotation.dart';
 
-import 'multiline_text_converter.dart';
+import 'localized_converters.dart';
 
 part 'lesson_file_model.g.dart';
 
 /// A lesson exactly as written in a course file (schema version 1).
+///
+/// Translatable fields map language codes to values; a plain value is
+/// stored under `Localized.neutral` (ADR-0020).
 @JsonSerializable(checked: true, createToJson: false)
 class LessonFileModel {
   /// Creates a lesson file model.
@@ -29,33 +32,36 @@ class LessonFileModel {
 
   /// Lesson title.
   @JsonKey(required: true, disallowNullValue: true)
-  final String title;
+  @LocalizedTextConverter()
+  final Map<String, String> title;
 
   /// What the learner needs to know.
   @JsonKey(required: true, disallowNullValue: true)
-  @MultilineTextConverter()
-  final String explanation;
+  @LocalizedTextConverter()
+  final Map<String, String> explanation;
 
   /// What the learner should do.
   @JsonKey(required: true, disallowNullValue: true)
-  @MultilineTextConverter()
-  final String task;
+  @LocalizedTextConverter()
+  final Map<String, String> task;
 
   /// Code to start from.
-  @JsonKey(defaultValue: '')
-  @MultilineTextConverter()
-  final String starterCode;
+  @JsonKey(defaultValue: <String, String>{})
+  @LocalizedTextConverter()
+  final Map<String, String> starterCode;
 
   /// Hints, revealed one by one.
-  @JsonKey(defaultValue: <String>[])
-  final List<String> hints;
+  @JsonKey(defaultValue: <String, List<String>>{})
+  @LocalizedLinesConverter()
+  final Map<String, List<String>> hints;
 
   /// Example solution.
-  @JsonKey(defaultValue: '')
-  @MultilineTextConverter()
-  final String solution;
+  @JsonKey(defaultValue: <String, String>{})
+  @LocalizedTextConverter()
+  final Map<String, String> solution;
 
   /// Terminal transcript; lines starting with `> ` are user input.
-  @JsonKey(defaultValue: <String>[])
-  final List<String> exampleRun;
+  @JsonKey(defaultValue: <String, List<String>>{})
+  @LocalizedLinesConverter()
+  final Map<String, List<String>> exampleRun;
 }

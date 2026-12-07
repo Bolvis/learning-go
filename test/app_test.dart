@@ -24,7 +24,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text(testCourse.title));
+    await tester.tap(find.text('Test course'));
     await tester.pumpAndSettle();
     expect(find.text('Lessons'), findsOneWidget);
 

@@ -16,7 +16,7 @@ void main() {
 
     await viewModel.load();
 
-    expect(viewModel.lesson?.title, 'Lesson two');
+    expect(viewModel.lesson?.title.resolve('en'), 'Lesson two');
     expect(viewModel.lessonIndex, 1);
     expect(viewModel.previousLessonId, 'one');
     expect(viewModel.nextLessonId, 'three');

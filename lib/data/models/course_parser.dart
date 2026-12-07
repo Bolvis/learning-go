@@ -4,6 +4,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 import '../../domain/models/course.dart';
 import '../../domain/models/lesson.dart';
+import '../../domain/models/localized.dart';
 import '../../domain/models/terminal_line.dart';
 import '../../utils/result.dart';
 import 'course_file_model.dart';
@@ -22,6 +23,9 @@ class CourseParser {
   static const String inputPrefix = '> ';
 
   static final RegExp _idPattern = RegExp(r'^[a-z0-9][a-z0-9-]*$');
+
+  /// Two or three lowercase letters, like `pl`, `en` or `ru`.
+  static final RegExp _languagePattern = RegExp(r'^[a-z]{2,3}$');
 
   /// Parses and validates [source]. Never throws: problems are returned
   /// as a [CourseFormatException].
@@ -94,7 +98,26 @@ class CourseParser {
         ),
       );
     }
-    if (model.title.trim().isEmpty) {
+    for (final language in model.languages) {
+      if (!_languagePattern.hasMatch(language)) {
+        return Result.error(
+          CourseFormatException(
+            CourseFormatProblem.invalidLanguageCode,
+            field: 'languages',
+            value: language,
+          ),
+        );
+      }
+    }
+
+    final courseProblem = _checkTranslations(model.languages, {
+      'title': model.title,
+      'description': model.description,
+    });
+    if (courseProblem != null) {
+      return Result.error(courseProblem);
+    }
+    if (_hasEmptyText(model.title)) {
       return const Result.error(
         CourseFormatException(CourseFormatProblem.emptyTitle, field: 'title'),
       );
@@ -128,7 +151,19 @@ class CourseParser {
           ),
         );
       }
-      if (lesson.title.trim().isEmpty) {
+      final lessonProblem = _checkTranslations(model.languages, {
+        'title': lesson.title,
+        'explanation': lesson.explanation,
+        'task': lesson.task,
+        'starterCode': lesson.starterCode,
+        'hints': lesson.hints,
+        'solution': lesson.solution,
+        'exampleRun': lesson.exampleRun,
+      }, lessonNumber: lessonNumber);
+      if (lessonProblem != null) {
+        return Result.error(lessonProblem);
+      }
+      if (_hasEmptyText(lesson.title)) {
         return Result.error(
           CourseFormatException(
             CourseFormatProblem.emptyTitle,
@@ -142,31 +177,90 @@ class CourseParser {
     return Result.ok(_toDomain(model));
   }
 
+  /// Checks the language codes of translated [fields] and, when the course
+  /// declares [languages], that every translated field has all of them.
+  CourseFormatException? _checkTranslations(
+    List<String> languages,
+    Map<String, Map<String, Object>> fields, {
+    int? lessonNumber,
+  }) {
+    for (final MapEntry(key: field, value: translations) in fields.entries) {
+      final translated = translations.keys.where(
+        (language) => language != Localized.neutral,
+      );
+      for (final language in translated) {
+        if (!_languagePattern.hasMatch(language)) {
+          return CourseFormatException(
+            CourseFormatProblem.invalidLanguageCode,
+            lessonNumber: lessonNumber,
+            field: field,
+            value: language,
+          );
+        }
+      }
+      if (translated.isEmpty) {
+        continue;
+      }
+      for (final language in languages) {
+        if (!translations.containsKey(language)) {
+          return CourseFormatException(
+            CourseFormatProblem.missingTranslation,
+            lessonNumber: lessonNumber,
+            field: field,
+            value: language,
+          );
+        }
+      }
+    }
+    return null;
+  }
+
+  static bool _hasEmptyText(Map<String, String> translations) =>
+      translations.values.any((text) => text.trim().isEmpty);
+
   Course _toDomain(CourseFileModel model) => Course(
     id: model.id,
-    title: model.title.trim(),
-    description: model.description.trim(),
+    title: _text(model.title, trim: true),
+    description: _text(model.description, trim: true),
     programmingLanguage: model.programmingLanguage,
     author: model.author.trim(),
+    languages: model.languages,
     lessons: [for (final lesson in model.lessons) _lessonToDomain(lesson)],
   );
 
   Lesson _lessonToDomain(LessonFileModel model) => Lesson(
     id: model.id,
-    title: model.title.trim(),
-    explanation: model.explanation.trim(),
-    task: model.task.trim(),
-    starterCode: model.starterCode,
-    hints: model.hints,
-    solution: model.solution,
-    exampleRun: [
-      for (final line in model.exampleRun)
-        if (line.startsWith(inputPrefix))
-          TerminalLine(text: line.substring(inputPrefix.length), isInput: true)
-        else
-          TerminalLine(text: line, isInput: false),
-    ],
+    title: _text(model.title, trim: true),
+    explanation: _text(model.explanation, trim: true),
+    task: _text(model.task, trim: true),
+    starterCode: _text(model.starterCode),
+    hints: _localized(model.hints, const []),
+    solution: _text(model.solution),
+    exampleRun: _localized({
+      for (final MapEntry(key: language, value: lines)
+          in model.exampleRun.entries)
+        language: [for (final line in lines) _terminalLine(line)],
+    }, const []),
   );
+
+  static TerminalLine _terminalLine(String line) => line.startsWith(inputPrefix)
+      ? TerminalLine(text: line.substring(inputPrefix.length), isInput: true)
+      : TerminalLine(text: line, isInput: false);
+
+  static Localized<String> _text(
+    Map<String, String> translations, {
+    bool trim = false,
+  }) => _localized({
+    for (final MapEntry(key: language, value: text) in translations.entries)
+      language: trim ? text.trim() : text,
+  }, '');
+
+  /// Absent optional fields become one neutral [empty] value, so a
+  /// [Localized] is never empty.
+  static Localized<T> _localized<T>(Map<String, T> translations, T empty) =>
+      Localized(
+        translations.isEmpty ? {Localized.neutral: empty} : translations,
+      );
 
   /// Converts a json_serializable error into a [CourseFormatException]
   /// naming the offending field.

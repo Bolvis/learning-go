@@ -305,5 +305,29 @@
         "example": "Lesson 1"
       }
     }
+  },
+  "courseErrorInvalidLanguageCode": "“{code}” is not a language code. Use two or three lowercase letters, like “pl”, “en” or “ru”.",
+  "@courseErrorInvalidLanguageCode": {
+    "description": "Import error: a translation key or an entry of \"languages\" is not a language code.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "polish"
+      }
+    }
+  },
+  "courseErrorMissingTranslation": "The field “{field}” has no “{language}” translation, but the course lists that language.",
+  "@courseErrorMissingTranslation": {
+    "description": "Import error: a course declares a language in \"languages\" but one field is not translated into it.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "task"
+      },
+      "language": {
+        "type": "String",
+        "example": "ru"
+      }
+    }
   }
 }

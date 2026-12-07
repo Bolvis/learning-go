@@ -54,5 +54,7 @@
   "courseErrorInvalidId": "Identyfikator „{id}” może zawierać tylko małe litery, cyfry i myślniki.",
   "courseErrorEmptyTitle": "Tytuł nie może być pusty.",
   "courseErrorNoLessons": "Kurs musi zawierać co najmniej jedną lekcję.",
-  "courseErrorDuplicateLessonId": "Identyfikator „{id}” jest użyty w więcej niż jednej lekcji."
+  "courseErrorDuplicateLessonId": "Identyfikator „{id}” jest użyty w więcej niż jednej lekcji.",
+  "courseErrorInvalidLanguageCode": "„{code}” nie jest kodem języka. Użyj dwóch lub trzech małych liter, np. „pl”, „en” albo „ru”.",
+  "courseErrorMissingTranslation": "Pole „{field}” nie ma tłumaczenia „{language}”, a kurs podaje ten język na liście."
 }

@@ -5,10 +5,12 @@ import '../../../../domain/models/course.dart';
 import '../../../../domain/models/lesson.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../routing/routes.dart';
+import '../../../core/content_language.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/playground_colors.dart';
 import '../../../core/widgets/code_block.dart';
+import '../../../core/widgets/content_language_scope.dart';
 import '../../../core/widgets/content_width.dart';
 import '../../../core/widgets/course_text.dart';
 import '../../../core/widgets/error_view.dart';
@@ -37,25 +39,31 @@ class LessonScreen extends StatelessWidget {
       builder: (context, _) {
         final course = viewModel.course;
         final lesson = viewModel.lesson;
+        final language = course == null
+            ? ''
+            : contentLanguageOf(context, course);
 
-        return Scaffold(
-          appBar: AppBar(
-            backgroundColor: accent.background,
-            foregroundColor: accent.foreground,
-            title: Text(
-              lesson?.title ?? '',
-              style: const TextStyle(fontWeight: FontWeight.w800),
+        return ContentLanguageScope(
+          course: course,
+          child: Scaffold(
+            appBar: AppBar(
+              backgroundColor: accent.background,
+              foregroundColor: accent.foreground,
+              title: Text(
+                lesson?.title.resolve(language) ?? '',
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
             ),
+            body: switch ((viewModel.isLoading, course, lesson)) {
+              (true, _, _) => const Center(child: CircularProgressIndicator()),
+              (false, final course?, final lesson?) => _LessonContent(
+                viewModel: viewModel,
+                course: course,
+                lesson: lesson,
+              ),
+              _ => ErrorView(message: strings.lessonNotFound),
+            },
           ),
-          body: switch ((viewModel.isLoading, course, lesson)) {
-            (true, _, _) => const Center(child: CircularProgressIndicator()),
-            (false, final course?, final lesson?) => _LessonContent(
-              viewModel: viewModel,
-              course: course,
-              lesson: lesson,
-            ),
-            _ => ErrorView(message: strings.lessonNotFound),
-          },
         );
       },
     );
@@ -78,6 +86,11 @@ class _LessonContent extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final accent = PlaygroundColors.of(context).accentFor(course.id);
+    final language = contentLanguageOf(context, course);
+    final starterCode = lesson.starterCode.resolve(language);
+    final exampleRun = lesson.exampleRun.resolve(language);
+    final hints = lesson.hints.resolve(language);
+    final solution = lesson.solution.resolve(language);
     final previousLessonId = viewModel.previousLessonId;
     final nextLessonId = viewModel.nextLessonId;
     const gap = SizedBox(height: AppSpacing.medium);
@@ -104,7 +117,7 @@ class _LessonContent extends StatelessWidget {
                 icon: Icons.menu_book_rounded,
                 accent: AppColors.oceanDeepPair,
                 child: CourseText(
-                  lesson.explanation,
+                  lesson.explanation.resolve(language),
                   style: textTheme.bodyLarge,
                 ),
               ),
@@ -114,46 +127,46 @@ class _LessonContent extends StatelessWidget {
                 icon: Icons.flag_rounded,
                 accent: accent,
                 child: CourseText(
-                  lesson.task,
+                  lesson.task.resolve(language),
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
-              if (lesson.starterCode.isNotEmpty) ...[
+              if (starterCode.isNotEmpty) ...[
                 gap,
                 SectionCard(
                   title: strings.sectionStarterCode,
                   icon: Icons.code_rounded,
                   accent: AppColors.grapeDeepPair,
-                  child: CodeBlock(code: lesson.starterCode),
+                  child: CodeBlock(code: starterCode),
                 ),
               ],
-              if (lesson.exampleRun.isNotEmpty) ...[
+              if (exampleRun.isNotEmpty) ...[
                 gap,
                 SectionCard(
                   title: strings.sectionExampleRun,
                   icon: Icons.terminal_rounded,
                   accent: AppColors.mintPair,
-                  child: TerminalView(lines: lesson.exampleRun),
+                  child: TerminalView(lines: exampleRun),
                 ),
               ],
               gap,
               Text(strings.runInEditorNote, style: textTheme.bodyMedium),
-              if (lesson.hints.isNotEmpty) ...[
+              if (hints.isNotEmpty) ...[
                 gap,
                 SectionCard(
                   title: strings.sectionHints,
                   icon: Icons.lightbulb_rounded,
                   accent: AppColors.tangerinePair,
                   child: HintsSection(
-                    hints: lesson.hints,
+                    hints: hints,
                     revealedCount: viewModel.revealedHintCount,
                     onReveal: viewModel.revealNextHint,
                   ),
                 ),
               ],
-              if (lesson.solution.isNotEmpty) ...[
+              if (solution.isNotEmpty) ...[
                 gap,
                 SectionCard(
                   title: strings.sectionSolution,
@@ -180,7 +193,7 @@ class _LessonContent extends StatelessWidget {
                       ),
                       if (viewModel.isSolutionVisible) ...[
                         const SizedBox(height: AppSpacing.medium),
-                        CodeBlock(code: lesson.solution),
+                        CodeBlock(code: solution),
                       ],
                     ],
                   ),
