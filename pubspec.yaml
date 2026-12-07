@@ -1,0 +1,28 @@
+name: learning_go
+description: >-
+  A colorful, playful, cross-platform app that helps beginners learn Go
+  (and, later, other programming languages).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+# Add dependencies with `flutter pub add <package>` only, and only when a
+# feature needs them. Every new runtime dependency needs a line in the
+# dependency table of docs/guidelines/dependencies.md (see ADR-0009).
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/lessons/go/
