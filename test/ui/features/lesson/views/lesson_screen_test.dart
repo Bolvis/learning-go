@@ -1,9 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_go/data/models/go_not_installed_exception.dart';
 import 'package:learning_go/domain/models/course.dart';
+import 'package:learning_go/domain/models/program_run.dart';
+import 'package:learning_go/domain/models/run_status.dart';
 import 'package:learning_go/ui/features/lesson/view_models/lesson_view_model.dart';
 import 'package:learning_go/ui/features/lesson/views/lesson_screen.dart';
+import 'package:learning_go/utils/result.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../testing/fakes/fake_code_runner_repository.dart';
 import '../../../../../testing/fakes/fake_course_repository.dart';
 import '../../../../../testing/fixtures/course_fixtures.dart';
 import '../../../../../testing/test_app.dart';
@@ -14,9 +19,11 @@ void main() {
     String lessonId, {
     Course course = testCourse,
     Locale locale = const Locale('en'),
+    FakeCodeRunnerRepository? codeRunner,
   }) async {
     final viewModel = LessonViewModel(
       courseRepository: FakeCourseRepository(courses: [course]),
+      codeRunnerRepository: codeRunner ?? FakeCodeRunnerRepository(),
       courseId: course.id,
       lessonId: lessonId,
     );
@@ -115,6 +122,149 @@ void main() {
       expect(find.text('Twoje zadanie'), findsOneWidget);
       expect(find.text('Your task'), findsNothing);
       expect(find.text('Lekcja 1 z 1'), findsOneWidget);
+    });
+  });
+
+  group('running code (ADR-0014)', () {
+    testWidgets('starts the editor with the starter code', (tester) async {
+      await pumpLesson(tester, 'two');
+
+      expect(find.text('Your code'), findsOneWidget);
+      expect(find.text('Starter code'), findsNothing);
+      expect(find.widgetWithText(TextField, 'package main'), findsOneWidget);
+      expect(find.text('Run'), findsOneWidget);
+    });
+
+    testWidgets('asks for input only when the example run has some', (
+      tester,
+    ) async {
+      await pumpLesson(tester, 'two');
+      expect(
+        find.text('What you type into the program, one answer per line'),
+        findsOneWidget,
+      );
+
+      await pumpLesson(tester, 'one');
+      expect(
+        find.text('What you type into the program, one answer per line'),
+        findsNothing,
+      );
+    });
+
+    testWidgets('runs the edited code and shows the output', (tester) async {
+      final codeRunner = FakeCodeRunnerRepository();
+      await pumpLesson(tester, 'two', codeRunner: codeRunner);
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'package main'),
+        'package main // edited',
+      );
+      await tester.enterText(
+        find.widgetWithText(
+          TextField,
+          'What you type into the program, one answer per line',
+        ),
+        'Ala',
+      );
+      await tester.tap(find.text('Run'));
+      await tester.pumpAndSettle();
+
+      expect(codeRunner.lastRequest, (
+        code: 'package main // edited',
+        input: 'Ala',
+      ));
+      expect(find.text('Done! Your program ran.'), findsOneWidget);
+      expect(find.textContaining('Hello', findRichText: true), findsWidgets);
+    });
+
+    testWidgets('explains compile errors', (tester) async {
+      final codeRunner = FakeCodeRunnerRepository()
+        ..result = const Result.ok(
+          ProgramRun(
+            status: RunStatus.compileError,
+            errors: './main.go:1:1: expected package',
+          ),
+        );
+      await pumpLesson(tester, 'two', codeRunner: codeRunner);
+
+      await tester.tap(find.text('Run'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Your code has a mistake'), findsOneWidget);
+      expect(
+        find.textContaining('expected package', findRichText: true),
+        findsWidgets,
+      );
+    });
+
+    testWidgets('tells how to install Go when it is missing', (tester) async {
+      final codeRunner = FakeCodeRunnerRepository()
+        ..result = const Result.error(GoNotInstalledException());
+      await pumpLesson(tester, 'two', codeRunner: codeRunner);
+
+      await tester.tap(find.text('Run'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('go.dev/dl'), findsOneWidget);
+    });
+
+    testWidgets('resets the editor to the starter code', (tester) async {
+      await pumpLesson(tester, 'two');
+      await tester.enterText(
+        find.widgetWithText(TextField, 'package main'),
+        'oops',
+      );
+
+      await tester.tap(find.text('Start over'));
+      await tester.pump();
+
+      expect(find.widgetWithText(TextField, 'package main'), findsOneWidget);
+    });
+
+    testWidgets('shows read-only starter code where code cannot run', (
+      tester,
+    ) async {
+      await pumpLesson(
+        tester,
+        'two',
+        codeRunner: FakeCodeRunnerRepository(isSupported: false),
+      );
+
+      expect(find.text('Starter code'), findsOneWidget);
+      expect(find.text('Run'), findsNothing);
+      expect(find.textContaining('desktop app'), findsOneWidget);
+    });
+
+    testWidgets('numbers the lines of the code', (tester) async {
+      await pumpLesson(tester, 'two');
+      expect(find.text('1'), findsOneWidget);
+      expect(find.text('1\n2\n3'), findsNothing);
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'package main'),
+        'package main\n\nfunc main() {}',
+      );
+      await tester.pump();
+
+      expect(find.text('1\n2\n3'), findsOneWidget);
+    });
+
+    testWidgets('highlights the code', (tester) async {
+      await pumpLesson(tester, 'two');
+
+      final field = tester.widget<EditableText>(
+        find.descendant(
+          of: find.widgetWithText(TextField, 'package main'),
+          matching: find.byType(EditableText),
+        ),
+      );
+      final span = field.controller.buildTextSpan(
+        context: tester.element(find.byWidget(field)),
+        withComposing: false,
+      );
+
+      expect(span.children, isNotEmpty);
+      expect(span.toPlainText(), 'package main');
     });
   });
 }

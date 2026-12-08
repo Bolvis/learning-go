@@ -1,20 +1,28 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
+import '../../../../data/repositories/code_runner_repository.dart';
 import '../../../../data/repositories/course_repository.dart';
 import '../../../../domain/models/course.dart';
 import '../../../../domain/models/lesson.dart';
+import '../../../../domain/models/program_run.dart';
 import '../../../../utils/result.dart';
 
-/// State of the lesson screen: the lesson, revealed hints and solution.
+/// State of the lesson screen: the lesson, revealed hints, solution and
+/// running the learner's code (ADR-0014).
 class LessonViewModel extends ChangeNotifier {
   /// Creates the view model for lesson [lessonId] of course [courseId].
   LessonViewModel({
     required this._courseRepository,
+    required this._codeRunnerRepository,
     required this.courseId,
     required this.lessonId,
   });
 
   final CourseRepository _courseRepository;
+
+  final CodeRunnerRepository _codeRunnerRepository;
 
   /// Id of the course the lesson belongs to.
   final String courseId;
@@ -70,6 +78,31 @@ class LessonViewModel extends ChangeNotifier {
   /// Id of the next lesson, or `null` on the last lesson.
   String? get nextLessonId => _lessonIdAt(_lessonIndex + 1);
 
+  /// Whether the learner can run code of this course on this device.
+  bool get canRunCode => switch (_course) {
+    final course? => _codeRunnerRepository.canRun(course.programmingLanguage),
+    null => false,
+  };
+
+  bool _isRunning = false;
+
+  /// Whether the learner's program is being built or run.
+  bool get isRunning => _isRunning;
+
+  ProgramRun? _lastRun;
+
+  /// The result of the latest run, if it got as far as building.
+  ProgramRun? get lastRun => _lastRun;
+
+  Exception? _runError;
+
+  /// Why the latest run could not even start, e.g. no Go installed.
+  Exception? get runError => _runError;
+
+  Completer<void>? _stopSignal;
+
+  bool _isDisposed = false;
+
   /// Loads the course and finds the lesson.
   Future<void> load() async {
     _isLoading = true;
@@ -103,6 +136,55 @@ class LessonViewModel extends ChangeNotifier {
   void toggleSolution() {
     _isSolutionVisible = !_isSolutionVisible;
     notifyListeners();
+  }
+
+  /// Builds and runs [code], feeding it [input] as if typed.
+  Future<void> run({required String code, String input = ''}) async {
+    final course = _course;
+    if (course == null || _isRunning) {
+      return;
+    }
+    final stopSignal = Completer<void>();
+    _stopSignal = stopSignal;
+    _isRunning = true;
+    _lastRun = null;
+    _runError = null;
+    notifyListeners();
+
+    final result = await _codeRunnerRepository.run(
+      programmingLanguage: course.programmingLanguage,
+      code: code,
+      input: input,
+      stop: stopSignal.future,
+    );
+    switch (result) {
+      case Ok(value: final run):
+        _lastRun = run;
+      case Err(:final error):
+        _runError = error;
+    }
+
+    _stopSignal = null;
+    _isRunning = false;
+    // The learner may leave the lesson while the program runs.
+    if (!_isDisposed) {
+      notifyListeners();
+    }
+  }
+
+  /// Stops the running program.
+  void stopRun() {
+    final stopSignal = _stopSignal;
+    if (stopSignal != null && !stopSignal.isCompleted) {
+      stopSignal.complete();
+    }
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    stopRun();
+    super.dispose();
   }
 
   String? _lessonIdAt(int index) {

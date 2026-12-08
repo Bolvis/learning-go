@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_go/app.dart';
+import 'package:learning_go/data/repositories/code_runner_repository.dart';
 import 'package:learning_go/data/repositories/course_repository.dart';
 import 'package:learning_go/routing/router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../testing/fakes/fake_code_runner_repository.dart';
 import '../testing/fakes/fake_course_repository.dart';
 import '../testing/fixtures/course_fixtures.dart';
 
@@ -17,8 +19,15 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
-      Provider<CourseRepository>.value(
-        value: FakeCourseRepository(courses: [testCourse]),
+      MultiProvider(
+        providers: [
+          Provider<CourseRepository>.value(
+            value: FakeCourseRepository(courses: [testCourse]),
+          ),
+          Provider<CodeRunnerRepository>.value(
+            value: FakeCodeRunnerRepository(),
+          ),
+        ],
         child: LearningGoApp(router: createRouter()),
       ),
     );

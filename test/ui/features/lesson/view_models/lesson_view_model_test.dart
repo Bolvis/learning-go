@@ -1,12 +1,24 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:learning_go/ui/features/lesson/view_models/lesson_view_model.dart';
+import 'dart:async';
 
+import 'package:flutter_test/flutter_test.dart';
+import 'package:learning_go/data/models/go_not_installed_exception.dart';
+import 'package:learning_go/domain/models/program_run.dart';
+import 'package:learning_go/domain/models/run_status.dart';
+import 'package:learning_go/ui/features/lesson/view_models/lesson_view_model.dart';
+import 'package:learning_go/utils/result.dart';
+
+import '../../../../../testing/fakes/fake_code_runner_repository.dart';
 import '../../../../../testing/fakes/fake_course_repository.dart';
 import '../../../../../testing/fixtures/course_fixtures.dart';
 
 void main() {
+  late FakeCodeRunnerRepository codeRunner;
+
+  setUp(() => codeRunner = FakeCodeRunnerRepository());
+
   LessonViewModel create(String lessonId) => LessonViewModel(
     courseRepository: FakeCourseRepository(courses: [testCourse]),
+    codeRunnerRepository: codeRunner,
     courseId: testCourse.id,
     lessonId: lessonId,
   );
@@ -62,5 +74,75 @@ void main() {
 
     expect(viewModel.lesson, isNull);
     expect(viewModel.nextLessonId, isNull);
+  });
+
+  group('running code', () {
+    test('can run code only once the course is loaded', () async {
+      final viewModel = create('two');
+      expect(viewModel.canRunCode, isFalse);
+
+      await viewModel.load();
+
+      expect(viewModel.canRunCode, isTrue);
+    });
+
+    test('cannot run code where the repository cannot', () async {
+      codeRunner.isSupported = false;
+      final viewModel = create('two');
+
+      await viewModel.load();
+
+      expect(viewModel.canRunCode, isFalse);
+    });
+
+    test('runs the code with the input and keeps the result', () async {
+      final viewModel = create('two');
+      await viewModel.load();
+
+      await viewModel.run(code: 'package main', input: 'Ala');
+
+      expect(codeRunner.lastRequest, (code: 'package main', input: 'Ala'));
+      expect(viewModel.lastRun?.output, 'Hello\n');
+      expect(viewModel.runError, isNull);
+      expect(viewModel.isRunning, isFalse);
+    });
+
+    test('keeps the error when the code cannot run', () async {
+      codeRunner.result = const Result.error(GoNotInstalledException());
+      final viewModel = create('two');
+      await viewModel.load();
+
+      await viewModel.run(code: 'package main');
+
+      expect(viewModel.runError, isA<GoNotInstalledException>());
+      expect(viewModel.lastRun, isNull);
+    });
+
+    test('is running until the program ends, and can be stopped', () async {
+      codeRunner.gate = Completer<void>();
+      final viewModel = create('two');
+      await viewModel.load();
+
+      final running = viewModel.run(code: 'package main');
+      expect(viewModel.isRunning, isTrue);
+      viewModel.stopRun();
+      await running;
+
+      expect(viewModel.isRunning, isFalse);
+      expect(viewModel.lastRun, const ProgramRun(status: RunStatus.stopped));
+    });
+
+    test('clears the previous result when running again', () async {
+      final viewModel = create('two');
+      await viewModel.load();
+      await viewModel.run(code: 'package main');
+      codeRunner.gate = Completer<void>();
+
+      final running = viewModel.run(code: 'package main');
+
+      expect(viewModel.lastRun, isNull);
+      codeRunner.gate?.complete();
+      await running;
+    });
   });
 }

@@ -39,7 +39,7 @@ Every architecture decision in this project is written down as an ADR
 | [0011](0011-playful-design-system.md) | Playful design system on Material 3 | Accepted |
 | [0012](0012-lessons-as-data-and-language-packs.md) | Lessons as data, organized in language packs | Superseded by 0016 |
 | [0013](0013-immutable-models-with-freezed.md) | Immutable models with freezed and json_serializable | Accepted |
-| [0014](0014-code-execution-strategy.md) | Code execution strategy | **Proposed** |
+| [0014](0014-code-execution-strategy.md) | Code execution strategy | Accepted |
 | [0015](0015-ai-assisted-development.md) | AI-assisted development setup | Accepted |
 | [0016](0016-courses-as-importable-json-files.md) | Courses as importable JSON files | Accepted |
 | [0017](0017-store-imported-courses-in-shared-preferences.md) | Store imported courses with shared_preferences | Accepted |

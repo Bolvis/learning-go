@@ -40,6 +40,18 @@ abstract final class AppColors {
   /// Deep orange; white text is readable on it.
   static const Color tangerineDeep = Color(0xFFB4510A);
 
+  /// Light pink-red, for error text on dark code backgrounds.
+  static const Color berryLight = Color(0xFFFF9EB5);
+
+  /// Light purple, for keywords on dark code backgrounds.
+  static const Color grapeLight = Color(0xFFC9B3FF);
+
+  /// Light blue, for type names on dark code backgrounds.
+  static const Color sky = Color(0xFF8CCBFF);
+
+  /// Muted violet, for comments on dark code backgrounds.
+  static const Color mist = Color(0xFFA9A5D1);
+
   /// Very dark violet used for text on light backgrounds.
   static const Color ink = Color(0xFF1E1B3A);
 
@@ -118,6 +130,48 @@ abstract final class AppColors {
     foreground: sunshine,
   );
 
+  /// Error messages inside a terminal.
+  static const ColorPair codeError = ColorPair(
+    background: ink,
+    foreground: berryLight,
+  );
+
+  /// Syntax highlighting: keywords such as `func` and `if`.
+  static const ColorPair syntaxKeyword = ColorPair(
+    background: ink,
+    foreground: grapeLight,
+  );
+
+  /// Syntax highlighting: type names such as `string` and `int`.
+  static const ColorPair syntaxType = ColorPair(
+    background: ink,
+    foreground: sky,
+  );
+
+  /// Syntax highlighting: names of called functions.
+  static const ColorPair syntaxFunction = ColorPair(
+    background: ink,
+    foreground: sunshine,
+  );
+
+  /// Syntax highlighting: text in quotes.
+  static const ColorPair syntaxString = ColorPair(
+    background: ink,
+    foreground: mint,
+  );
+
+  /// Syntax highlighting: numbers and constants such as `true`.
+  static const ColorPair syntaxNumber = ColorPair(
+    background: ink,
+    foreground: tangerine,
+  );
+
+  /// Syntax highlighting: comments; also line numbers.
+  static const ColorPair syntaxComment = ColorPair(
+    background: ink,
+    foreground: mist,
+  );
+
   /// Every pair above; the contrast test checks all of them.
   static const List<ColorPair> allPairs = [
     sunshinePair,
@@ -131,5 +185,12 @@ abstract final class AppColors {
     tangerineDeepPair,
     code,
     codeInput,
+    codeError,
+    syntaxKeyword,
+    syntaxType,
+    syntaxFunction,
+    syntaxString,
+    syntaxNumber,
+    syntaxComment,
   ];
 }

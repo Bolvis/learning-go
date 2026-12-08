@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../data/repositories/code_runner_repository.dart';
 import '../data/repositories/course_repository.dart';
 import '../ui/features/course/view_models/course_view_model.dart';
 import '../ui/features/course/views/course_screen.dart';
@@ -44,6 +45,7 @@ GoRouter createRouter() => GoRouter(
               builder: (context, state) {
                 final viewModel = LessonViewModel(
                   courseRepository: context.read<CourseRepository>(),
+                  codeRunnerRepository: context.read<CodeRunnerRepository>(),
                   courseId:
                       state.pathParameters[Routes.courseIdParameter] ?? '',
                   lessonId:

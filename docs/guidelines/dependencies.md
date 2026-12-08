@@ -34,5 +34,4 @@ here in the same pull request.
 
 | Package | When | ADR |
 | ------- | ---- | --- |
-| `http` | First network service | [0014](../adr/0014-code-execution-strategy.md) |
 | `integration_test` (SDK) | First integration test | [0010](../adr/0010-testing-strategy.md) |

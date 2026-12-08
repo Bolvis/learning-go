@@ -5,14 +5,22 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_typography.dart';
+import '../theme/syntax_highlighter.dart';
 
-/// Read-only, selectable code with a copy button.
+/// Read-only, selectable, syntax-highlighted code with a copy button.
 class CodeBlock extends StatelessWidget {
-  /// Creates the block.
-  const CodeBlock({required this.code, super.key});
+  /// Creates the block for [code] written in [programmingLanguage].
+  const CodeBlock({
+    required this.code,
+    this.programmingLanguage = '',
+    super.key,
+  });
 
   /// The code shown.
   final String code;
+
+  /// Language of the code, for syntax highlighting; empty for none.
+  final String programmingLanguage;
 
   Future<void> _copy(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: code));
@@ -44,9 +52,11 @@ class CodeBlock extends StatelessWidget {
               AppSpacing.medium,
             ),
             // Tabs are shown as four spaces so Go code lines up nicely.
-            child: SelectableText(
-              code.replaceAll('\t', '    '),
-              style: AppTypography.code(colors.foreground),
+            child: SelectableText.rich(
+              SyntaxHighlighter.forLanguage(programmingLanguage).highlight(
+                code.replaceAll('\t', '    '),
+                AppTypography.code(colors.foreground),
+              ),
             ),
           ),
           Positioned(

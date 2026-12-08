@@ -200,9 +200,9 @@
   "@nextLesson": {
     "description": "Button going to the next lesson."
   },
-  "runInEditorNote": "Write and run this code in your Go editor. Running code right here in the app is coming soon!",
+  "runInEditorNote": "Running code works in the desktop app (Windows, macOS, Linux). Here, write and run this code in a code editor on your computer.",
   "@runInEditorNote": {
-    "description": "Note explaining that code runs outside the app for now."
+    "description": "Note shown where code can't run in the app (web and mobile)."
   },
   "terminalInput": "You type: {text}",
   "@terminalInput": {
@@ -329,5 +329,78 @@
         "example": "ru"
       }
     }
+  },
+  "sectionYourCode": "Your code",
+  "@sectionYourCode": {
+    "description": "Heading of the editor where the learner writes code."
+  },
+  "codeEditorLabel": "Code editor",
+  "@codeEditorLabel": {
+    "description": "Accessibility label of the code editor."
+  },
+  "runCode": "Run",
+  "@runCode": {
+    "description": "Button that builds and runs the learner's code."
+  },
+  "stopRun": "Stop",
+  "@stopRun": {
+    "description": "Button that stops the running program."
+  },
+  "resetCode": "Start over",
+  "@resetCode": {
+    "description": "Button that restores the lesson's starter code in the editor."
+  },
+  "programInputLabel": "What you type into the program, one answer per line",
+  "@programInputLabel": {
+    "description": "Label of the field with text the program reads, as if the learner typed it."
+  },
+  "sectionOutput": "Output",
+  "@sectionOutput": {
+    "description": "Heading of what the learner's program printed."
+  },
+  "runInProgress": "Running your program…",
+  "@runInProgress": {
+    "description": "Shown while the learner's program is built and run."
+  },
+  "runSucceeded": "Done! Your program ran.",
+  "@runSucceeded": {
+    "description": "Shown when the program ran successfully."
+  },
+  "runFailedWithExitCode": "Your program ended with an error (exit code {code}).",
+  "@runFailedWithExitCode": {
+    "description": "Shown when the program ended with an error.",
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompileError": "Your code has a mistake, so it can't run yet. Here's what the computer says:",
+  "@runCompileError": {
+    "description": "Shown above compiler messages when the code does not compile."
+  },
+  "runTimedOut": "Your program ran too long, so it was stopped. Is there a loop that never ends?",
+  "@runTimedOut": {
+    "description": "Shown when the program ran too long and was stopped."
+  },
+  "runStopped": "You stopped the program.",
+  "@runStopped": {
+    "description": "Shown when the learner stopped the program."
+  },
+  "runOutputTruncated": "Your program printed too much, so it was stopped and the rest was cut off.",
+  "@runOutputTruncated": {
+    "description": "Shown when the program printed too much and the rest was cut off."
+  },
+  "runNoOutput": "(Your program printed nothing.)",
+  "@runNoOutput": {
+    "description": "Shown in the output panel when the program printed nothing."
+  },
+  "goNotInstalled": "To run code, install Go from go.dev/dl, then restart the app.",
+  "@goNotInstalled": {
+    "description": "Shown when code can't run because Go is not installed on the computer."
+  },
+  "runNotPossible": "Your program could not be started. Try again.",
+  "@runNotPossible": {
+    "description": "Shown when the program could not be started for an unexpected reason."
   }
 }

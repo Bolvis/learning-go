@@ -16,12 +16,13 @@ import '../../../core/widgets/course_text.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/section_card.dart';
 import '../view_models/lesson_view_model.dart';
+import '../widgets/code_playground.dart';
 import '../widgets/hints_section.dart';
 import '../widgets/lesson_navigation.dart';
 import '../widgets/terminal_view.dart';
 
-/// One lesson: explanation, task, starter code, example run, hints and
-/// solution.
+/// One lesson: explanation, task, example run, a code editor to run the
+/// learner's code (where possible), hints and solution.
 class LessonScreen extends StatelessWidget {
   /// Creates the screen.
   const LessonScreen({required this.viewModel, super.key});
@@ -133,15 +134,6 @@ class _LessonContent extends StatelessWidget {
                   ),
                 ),
               ),
-              if (starterCode.isNotEmpty) ...[
-                gap,
-                SectionCard(
-                  title: strings.sectionStarterCode,
-                  icon: Icons.code_rounded,
-                  accent: AppColors.grapeDeepPair,
-                  child: CodeBlock(code: starterCode),
-                ),
-              ],
               if (exampleRun.isNotEmpty) ...[
                 gap,
                 SectionCard(
@@ -151,8 +143,44 @@ class _LessonContent extends StatelessWidget {
                   child: TerminalView(lines: exampleRun),
                 ),
               ],
-              gap,
-              Text(strings.runInEditorNote, style: textTheme.bodyMedium),
+              if (viewModel.canRunCode) ...[
+                gap,
+                SectionCard(
+                  title: strings.sectionYourCode,
+                  icon: Icons.code_rounded,
+                  accent: AppColors.grapeDeepPair,
+                  child: CodePlayground(
+                    key: ValueKey('${lesson.id}/$language'),
+                    programmingLanguage: course.programmingLanguage,
+                    starterCode: starterCode,
+                    exampleInputs: [
+                      for (final line in exampleRun)
+                        if (line.isInput) line.text,
+                    ],
+                    isRunning: viewModel.isRunning,
+                    lastRun: viewModel.lastRun,
+                    runError: viewModel.runError,
+                    onRun: (code, input) =>
+                        viewModel.run(code: code, input: input),
+                    onStop: viewModel.stopRun,
+                  ),
+                ),
+              ] else ...[
+                if (starterCode.isNotEmpty) ...[
+                  gap,
+                  SectionCard(
+                    title: strings.sectionStarterCode,
+                    icon: Icons.code_rounded,
+                    accent: AppColors.grapeDeepPair,
+                    child: CodeBlock(
+                      code: starterCode,
+                      programmingLanguage: course.programmingLanguage,
+                    ),
+                  ),
+                ],
+                gap,
+                Text(strings.runInEditorNote, style: textTheme.bodyMedium),
+              ],
               if (hints.isNotEmpty) ...[
                 gap,
                 SectionCard(
@@ -193,7 +221,10 @@ class _LessonContent extends StatelessWidget {
                       ),
                       if (viewModel.isSolutionVisible) ...[
                         const SizedBox(height: AppSpacing.medium),
-                        CodeBlock(code: solution),
+                        CodeBlock(
+                          code: solution,
+                          programmingLanguage: course.programmingLanguage,
+                        ),
                       ],
                     ],
                   ),
