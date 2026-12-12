@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../data/repositories/code_runner_repository.dart';
 import '../data/repositories/course_repository.dart';
+import '../domain/use_cases/check_solution_use_case.dart';
 import '../ui/features/course/view_models/course_view_model.dart';
 import '../ui/features/course/views/course_screen.dart';
 import '../ui/features/home/view_models/home_view_model.dart';
@@ -46,6 +47,7 @@ GoRouter createRouter() => GoRouter(
                 final viewModel = LessonViewModel(
                   courseRepository: context.read<CourseRepository>(),
                   codeRunnerRepository: context.read<CodeRunnerRepository>(),
+                  checkSolutionUseCase: context.read<CheckSolutionUseCase>(),
                   courseId:
                       state.pathParameters[Routes.courseIdParameter] ?? '',
                   lessonId:

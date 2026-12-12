@@ -5,6 +5,7 @@ import 'package:json_annotation/json_annotation.dart';
 import '../../domain/models/course.dart';
 import '../../domain/models/lesson.dart';
 import '../../domain/models/localized.dart';
+import '../../domain/models/output_check.dart';
 import '../../domain/models/terminal_line.dart';
 import '../../utils/result.dart';
 import 'course_file_model.dart';
@@ -163,6 +164,15 @@ class CourseParser {
       if (lessonProblem != null) {
         return Result.error(lessonProblem);
       }
+      for (final check in lesson.checks) {
+        final checkProblem = _checkTranslations(model.languages, {
+          'input': check.input,
+          'expectedOutput': check.expectedOutput,
+        }, lessonNumber: lessonNumber);
+        if (checkProblem != null) {
+          return Result.error(checkProblem);
+        }
+      }
       if (_hasEmptyText(lesson.title)) {
         return Result.error(
           CourseFormatException(
@@ -241,6 +251,13 @@ class CourseParser {
           in model.exampleRun.entries)
         language: [for (final line in lines) _terminalLine(line)],
     }, const []),
+    checks: [
+      for (final check in model.checks)
+        OutputCheck(
+          input: _text(check.input),
+          expectedOutput: _text(check.expectedOutput),
+        ),
+    ],
   );
 
   static TerminalLine _terminalLine(String line) => line.startsWith(inputPrefix)

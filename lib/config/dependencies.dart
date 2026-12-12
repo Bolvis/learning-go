@@ -11,6 +11,7 @@ import '../data/services/course_asset_service.dart';
 import '../data/services/course_file_service.dart';
 import '../data/services/course_storage_service.dart';
 import '../data/services/go_toolchain_service.dart';
+import '../domain/use_cases/check_solution_use_case.dart';
 
 /// App-wide dependencies (ADR-0004). The only place that knows concrete
 /// implementations.
@@ -32,5 +33,9 @@ List<SingleChildWidget> get providers => [
   Provider<CodeRunnerRepository>(
     create: (context) =>
         CodeRunnerRepositoryLocal(goToolchainService: context.read()),
+  ),
+  Provider(
+    create: (context) =>
+        CheckSolutionUseCase(codeRunnerRepository: context.read()),
   ),
 ];

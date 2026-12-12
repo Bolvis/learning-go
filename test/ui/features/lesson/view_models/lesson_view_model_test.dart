@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_go/data/models/go_not_installed_exception.dart';
+import 'package:learning_go/domain/models/check_result.dart';
 import 'package:learning_go/domain/models/program_run.dart';
 import 'package:learning_go/domain/models/run_status.dart';
+import 'package:learning_go/domain/use_cases/check_solution_use_case.dart';
 import 'package:learning_go/ui/features/lesson/view_models/lesson_view_model.dart';
 import 'package:learning_go/utils/result.dart';
 
@@ -19,6 +21,9 @@ void main() {
   LessonViewModel create(String lessonId) => LessonViewModel(
     courseRepository: FakeCourseRepository(courses: [testCourse]),
     codeRunnerRepository: codeRunner,
+    checkSolutionUseCase: CheckSolutionUseCase(
+      codeRunnerRepository: codeRunner,
+    ),
     courseId: testCourse.id,
     lessonId: lessonId,
   );
@@ -143,6 +148,114 @@ void main() {
       expect(viewModel.lastRun, isNull);
       codeRunner.gate?.complete();
       await running;
+    });
+  });
+
+  group('checking code', () {
+    Result<ProgramRun> greeter(String input) => Result.ok(
+      ProgramRun(
+        status: RunStatus.finished,
+        output: 'Name?\nHi $input!\n',
+        exitCode: 0,
+      ),
+    );
+
+    test('can check only lessons with checks', () async {
+      final withChecks = create('two');
+      final withoutChecks = create('one');
+
+      await withChecks.load();
+      await withoutChecks.load();
+
+      expect(withChecks.canCheck, isTrue);
+      expect(withoutChecks.canCheck, isFalse);
+    });
+
+    test('cannot check where code cannot run', () async {
+      codeRunner.isSupported = false;
+      final viewModel = create('two');
+
+      await viewModel.load();
+
+      expect(viewModel.canCheck, isFalse);
+    });
+
+    test('checks the code with the input of every check', () async {
+      codeRunner.respond = greeter;
+      final viewModel = create('two');
+      await viewModel.load();
+
+      await viewModel.check(code: 'package main', language: 'en');
+
+      expect(codeRunner.requests, [
+        (code: 'package main', input: 'Ala'),
+        (code: 'package main', input: 'Bob'),
+      ]);
+      expect(viewModel.lastCheck, const CheckResult.passed(checkCount: 2));
+      expect(viewModel.isChecking, isFalse);
+      expect(viewModel.isRunning, isFalse);
+    });
+
+    test('keeps the failed check', () async {
+      final viewModel = create('two');
+      await viewModel.load();
+
+      await viewModel.check(code: 'package main', language: 'en');
+
+      expect(
+        viewModel.lastCheck,
+        isA<CheckFailed>()
+            .having((failed) => failed.checkNumber, 'check number', 1)
+            .having((failed) => failed.input, 'input', 'Ala'),
+      );
+    });
+
+    test('is checking and running until done, and can be stopped', () async {
+      codeRunner.gate = Completer<void>();
+      final viewModel = create('two');
+      await viewModel.load();
+
+      final checking = viewModel.check(code: 'package main', language: 'en');
+      expect(viewModel.isChecking, isTrue);
+      expect(viewModel.isRunning, isTrue);
+      viewModel.stopRun();
+      await checking;
+
+      expect(viewModel.isChecking, isFalse);
+      expect(
+        viewModel.lastCheck,
+        isA<CheckFailed>().having(
+          (failed) => failed.run.status,
+          'run status',
+          RunStatus.stopped,
+        ),
+      );
+    });
+
+    test('keeps the error when the code cannot run', () async {
+      codeRunner.result = const Result.error(GoNotInstalledException());
+      final viewModel = create('two');
+      await viewModel.load();
+
+      await viewModel.check(code: 'package main', language: 'en');
+
+      expect(viewModel.runError, isA<GoNotInstalledException>());
+      expect(viewModel.lastCheck, isNull);
+    });
+
+    test('a run clears the check, and a check clears the run', () async {
+      codeRunner.respond = greeter;
+      final viewModel = create('two');
+      await viewModel.load();
+
+      await viewModel.check(code: 'package main', language: 'en');
+      await viewModel.run(code: 'package main');
+      expect(viewModel.lastCheck, isNull);
+      expect(viewModel.lastRun, isNotNull);
+
+      await viewModel.check(code: 'package main', language: 'en');
+      expect(viewModel.lastRun, isNull);
+      expect(viewModel.lastCheck, isNotNull);
     });
   });
 }

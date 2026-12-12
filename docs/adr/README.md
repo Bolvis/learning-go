@@ -46,3 +46,4 @@ Every architecture decision in this project is written down as an ADR
 | [0018](0018-contrast-enforced-by-tests.md) | Color contrast is enforced by tests | Accepted |
 | [0019](0019-every-text-in-english-polish-and-russian.md) | Every user-facing text in English, Polish and Russian | Accepted |
 | [0020](0020-multilingual-course-files.md) | Multilingual course files | Accepted |
+| [0021](0021-check-output-against-expected-output.md) | Check the learner's program against expected output | Proposed |

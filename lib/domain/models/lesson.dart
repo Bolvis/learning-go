@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'localized.dart';
+import 'output_check.dart';
 import 'terminal_line.dart';
 
 part 'lesson.freezed.dart';
@@ -27,5 +28,9 @@ abstract class Lesson with _$Lesson {
 
     /// What running a correct program looks like.
     required Localized<List<TerminalLine>> exampleRun,
+
+    /// Cases the learner's program is checked against (ADR-0021). Empty
+    /// when the lesson can't be checked.
+    @Default(<OutputCheck>[]) List<OutputCheck> checks,
   }) = _Lesson;
 }

@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import 'check_file_model.dart';
 import 'localized_converters.dart';
 
 part 'lesson_file_model.g.dart';
@@ -20,6 +21,7 @@ class LessonFileModel {
     required this.hints,
     required this.solution,
     required this.exampleRun,
+    required this.checks,
   });
 
   /// Parses decoded JSON. Throws `CheckedFromJsonException` when invalid.
@@ -64,4 +66,8 @@ class LessonFileModel {
   @JsonKey(defaultValue: <String, List<String>>{})
   @LocalizedLinesConverter()
   final Map<String, List<String>> exampleRun;
+
+  /// Cases the learner's program is checked against (ADR-0021).
+  @JsonKey(defaultValue: <CheckFileModel>[])
+  final List<CheckFileModel> checks;
 }

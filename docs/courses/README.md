@@ -66,7 +66,8 @@ and change it.
 
 ## Lesson fields
 
-Every field except `id` can be translated.
+Every field except `id` and `checks` can be translated (inside `checks`,
+both fields can).
 
 | Field | Required | What it is |
 | ----- | -------- | ---------- |
@@ -78,6 +79,58 @@ Every field except `id` can be translated.
 | `hints` | no | List of hints; the learner reveals them one at a time. |
 | `solution` | no | Text: an example solution, hidden until requested. |
 | `exampleRun` | no | What a correct run looks like, one terminal line per item. Lines starting with `> ` are what the learner **types**: `["What is your name?", "> Ala", "Hi Ala!"]`. |
+| `checks` | no | Cases the learner's program is checked against; see [Checking the learner's program](#checking-the-learners-program). |
+
+## Checking the learner's program
+
+With `checks`, the lesson gets a **Check** button. The app runs the
+learner's program once per check, types the check's `input` into it,
+and compares what it prints with `expectedOutput`. The learner sees
+"Well done!" when every check passes, or which check failed, with what
+was typed, what the program should print and what it printed.
+
+```json
+"checks": [
+  {
+    "input": ["Ala", "10"],
+    "expectedOutput": [
+      "What is your name?",
+      "Hi Ala!",
+      "And how old are you?",
+      "Together you are 35 years old!"
+    ]
+  },
+  {
+    "input": ["Bob", "12"],
+    "expectedOutput": ["What is your name?", "Hi Bob!", "And how old are you?", "Together you are 37 years old!"]
+  }
+]
+```
+
+| Field | Required | What it is |
+| ----- | -------- | ---------- |
+| `input` | no | Text: what is typed into the program, one answer per line. |
+| `expectedOutput` | yes | Text: everything a correct program prints. |
+
+- Both fields are texts: a string, an array of lines, or a translation
+  object, like everywhere else.
+- `expectedOutput` is **everything the program prints**, prompts
+  included, but **not** what is typed (unlike `exampleRun`, no `> `
+  lines).
+- The comparison ignores spaces at the end of lines, blank lines at the
+  end and Windows line endings. Everything else counts, including
+  capital letters and spaces inside a line. The program must also end
+  without an error.
+- So the task must say **exactly** what to print, for example by
+  showing it in backticks or saying "exactly as in the example run".
+- Add **two or more checks with different input**, so that a program
+  printing the one answer from the task doesn't pass.
+- Don't check what an "extra challenge" changes. For example, if the
+  learner may add `*` to a calculator, check an invalid sign with `?`,
+  not with `*`.
+
+See [ADR-0021](../adr/0021-check-output-against-expected-output.md) for
+the reasoning.
 
 ## Writing text
 

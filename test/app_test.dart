@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_go/app.dart';
 import 'package:learning_go/data/repositories/code_runner_repository.dart';
 import 'package:learning_go/data/repositories/course_repository.dart';
+import 'package:learning_go/domain/use_cases/check_solution_use_case.dart';
 import 'package:learning_go/routing/router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -18,14 +19,16 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
+    final codeRunner = FakeCodeRunnerRepository();
     await tester.pumpWidget(
       MultiProvider(
         providers: [
           Provider<CourseRepository>.value(
             value: FakeCourseRepository(courses: [testCourse]),
           ),
-          Provider<CodeRunnerRepository>.value(
-            value: FakeCodeRunnerRepository(),
+          Provider<CodeRunnerRepository>.value(value: codeRunner),
+          Provider.value(
+            value: CheckSolutionUseCase(codeRunnerRepository: codeRunner),
           ),
         ],
         child: LearningGoApp(router: createRouter()),

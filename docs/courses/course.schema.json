@@ -45,6 +45,29 @@
         "exampleRun": {
           "$ref": "#/$defs/localizedLines",
           "description": "What a run looks like in the terminal, line by line. Lines starting with '> ' are typed by the user."
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "description": "Cases the learner's program is checked against (ADR-0021)."
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "expectedOutput"
+      ],
+      "properties": {
+        "input": {
+          "$ref": "#/$defs/text",
+          "description": "What is typed into the program, one answer per line."
+        },
+        "expectedOutput": {
+          "$ref": "#/$defs/text",
+          "description": "Everything a correct program prints, without what is typed. Trailing spaces and blank lines at the end are ignored."
         }
       }
     },

@@ -402,5 +402,46 @@
   "runNotPossible": "Your program could not be started. Try again.",
   "@runNotPossible": {
     "description": "Shown when the program could not be started for an unexpected reason."
+  },
+  "checkCode": "Check",
+  "@checkCode": {
+    "description": "Button that runs the learner's code and checks that it prints the expected output."
+  },
+  "checkInProgress": "Checking your program…",
+  "@checkInProgress": {
+    "description": "Shown while the learner's program is run and its output compared with the expected output."
+  },
+  "checkPassed": "{count, plural, =1{Well done! Your program printed exactly what it should.} other{Well done! Your program passed all the checks: {count} of {count}.}}",
+  "@checkPassed": {
+    "description": "Shown when the learner's program printed the expected output in every check.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkFailed": "Not quite yet: check {number} of {count} didn't pass.",
+  "@checkFailed": {
+    "description": "Shown when the learner's program failed a check; followed by the input, the expected and the actual output.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInput": "Typed into your program",
+  "@checkInput": {
+    "description": "Heading of the text that was typed into the learner's program during a failed check."
+  },
+  "checkExpectedOutput": "Your program should print",
+  "@checkExpectedOutput": {
+    "description": "Heading of the output a correct program prints, shown when a check failed."
+  },
+  "checkActualOutput": "Your program printed",
+  "@checkActualOutput": {
+    "description": "Heading of what the learner's program actually printed, shown when a check failed."
   }
 }

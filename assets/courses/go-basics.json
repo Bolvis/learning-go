@@ -146,7 +146,16 @@
         "ru": [
           "Привет, мир!"
         ]
-      }
+      },
+      "checks": [
+        {
+          "expectedOutput": {
+            "pl": "Cześć, świecie!",
+            "en": "Hello, world!",
+            "ru": "Привет, мир!"
+          }
+        }
+      ]
     },
     {
       "id": "jak-masz-na-imie",
@@ -187,15 +196,15 @@
       "task": {
         "pl": [
           "Napisz program, który zapyta: Jak masz na imię?",
-          "Potem odczyta imię i przywita się, np.: Cześć Ala!"
+          "Potem odczyta imię i przywita się dokładnie tak: `Cześć Ala!` (z wpisanym imieniem)."
         ],
         "en": [
           "Write a program that asks: What is your name?",
-          "Then it reads the name and says hello, for example: Hi Alice!"
+          "Then it reads the name and says hello exactly like this: `Hi Alice!` (with the name that was typed)."
         ],
         "ru": [
           "Напиши программу, которая спросит: Как тебя зовут?",
-          "Потом она прочитает имя и поздоровается, например: Привет, Аня!"
+          "Потом она прочитает имя и поздоровается точно так: `Привет, Аня!` (с введённым именем)."
         ]
       },
       "starterCode": {
@@ -307,7 +316,33 @@
           "> Аня",
           "Привет, Аня!"
         ]
-      }
+      },
+      "checks": [
+        {
+          "input": {
+            "pl": "Ala",
+            "en": "Alice",
+            "ru": "Аня"
+          },
+          "expectedOutput": {
+            "pl": ["Jak masz na imię?", "Cześć Ala!"],
+            "en": ["What is your name?", "Hi Alice!"],
+            "ru": ["Как тебя зовут?", "Привет, Аня!"]
+          }
+        },
+        {
+          "input": {
+            "pl": "Kuba",
+            "en": "Bob",
+            "ru": "Ваня"
+          },
+          "expectedOutput": {
+            "pl": ["Jak masz na imię?", "Cześć Kuba!"],
+            "en": ["What is your name?", "Hi Bob!"],
+            "ru": ["Как тебя зовут?", "Привет, Ваня!"]
+          }
+        }
+      ]
     },
     {
       "id": "ile-mamy-razem-lat",
@@ -348,15 +383,18 @@
       "task": {
         "pl": [
           "Zapytaj o imię i o wiek.",
-          "Potem wypisz, ile lat macie razem z bratem."
+          "Potem wypisz, ile lat macie razem z bratem.",
+          "Wypisz to dokładnie tak, jak w przykładowym uruchomieniu."
         ],
         "en": [
           "Ask for a name and an age.",
-          "Then print how old you and your brother are together."
+          "Then print how old you and your brother are together.",
+          "Print it exactly as in the example run."
         ],
         "ru": [
           "Спроси имя и возраст.",
-          "Потом выведи, сколько вам с братом лет вместе."
+          "Потом выведи, сколько вам с братом лет вместе.",
+          "Выведи это точно так, как в примере запуска."
         ]
       },
       "starterCode": {
@@ -528,7 +566,69 @@
           "Брату 25, а тебе, Аня, 10.",
           "Сумма ваших возрастов: 35!"
         ]
-      }
+      },
+      "checks": [
+        {
+          "input": {
+            "pl": ["Ala", "10"],
+            "en": ["Alice", "10"],
+            "ru": ["Аня", "10"]
+          },
+          "expectedOutput": {
+            "pl": [
+              "Jak masz na imię?",
+              "Cześć Ala!",
+              "A ile masz lat?",
+              "Twój brat ma 25 lat, a Ty, Ala, masz 10 lat.",
+              "Razem macie 35 lat!"
+            ],
+            "en": [
+              "What is your name?",
+              "Hi Alice!",
+              "And how old are you?",
+              "Your brother is 25 years old, and you, Alice, are 10.",
+              "Together you are 35 years old!"
+            ],
+            "ru": [
+              "Как тебя зовут?",
+              "Привет, Аня!",
+              "А сколько тебе лет?",
+              "Брату 25, а тебе, Аня, 10.",
+              "Сумма ваших возрастов: 35!"
+            ]
+          }
+        },
+        {
+          "input": {
+            "pl": ["Kuba", "12"],
+            "en": ["Bob", "12"],
+            "ru": ["Ваня", "12"]
+          },
+          "expectedOutput": {
+            "pl": [
+              "Jak masz na imię?",
+              "Cześć Kuba!",
+              "A ile masz lat?",
+              "Twój brat ma 25 lat, a Ty, Kuba, masz 12 lat.",
+              "Razem macie 37 lat!"
+            ],
+            "en": [
+              "What is your name?",
+              "Hi Bob!",
+              "And how old are you?",
+              "Your brother is 25 years old, and you, Bob, are 12.",
+              "Together you are 37 years old!"
+            ],
+            "ru": [
+              "Как тебя зовут?",
+              "Привет, Ваня!",
+              "А сколько тебе лет?",
+              "Брату 25, а тебе, Ваня, 12.",
+              "Сумма ваших возрастов: 37!"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "kalkulator",
@@ -563,17 +663,17 @@
       "task": {
         "pl": [
           "Zbuduj kalkulator, który odczyta dwie liczby i znak + albo -.",
-          "Dla + wypisz wynik dodawania, dla - wynik odejmowania, a dla innego znaku napisz: Niepoprawny znak.",
+          "Dla + wypisz wynik dodawania, np. `Wynik dodawania: 12`, dla - wynik odejmowania, np. `Wynik odejmowania: 2`, a dla innego znaku napisz: `Niepoprawny znak`.",
           "Dla chętnych: dodaj mnożenie (*)."
         ],
         "en": [
           "Build a calculator that reads two numbers and a + or - sign.",
-          "For + print the sum, for - the difference, and for any other sign print: Invalid sign.",
+          "For + print the sum, like `Sum: 12`, for - the difference, like `Difference: 2`, and for any other sign print: `Invalid sign`.",
           "Extra challenge: add multiplication (*)."
         ],
         "ru": [
           "Сделай калькулятор, который прочитает два числа и знак + или -.",
-          "Для + выведи результат сложения, для - результат вычитания, а для другого знака напиши: Неверный знак.",
+          "Для + выведи результат сложения, например `Результат сложения: 12`, для - результат вычитания, например `Результат вычитания: 2`, а для другого знака напиши: `Неверный знак`.",
           "Для желающих: добавь умножение (*)."
         ]
       },
@@ -770,7 +870,87 @@
           "> +",
           "Результат сложения: 12"
         ]
-      }
+      },
+      "checks": [
+        {
+          "input": ["7", "5", "+"],
+          "expectedOutput": {
+            "pl": [
+              "Witaj w kalkulatorze!",
+              "Podaj pierwszą liczbę:",
+              "Podaj drugą liczbę:",
+              "Chcesz dodać czy odjąć? (+/-)",
+              "Wynik dodawania: 12"
+            ],
+            "en": [
+              "Welcome to the calculator!",
+              "Enter the first number:",
+              "Enter the second number:",
+              "Do you want to add or subtract? (+/-)",
+              "Sum: 12"
+            ],
+            "ru": [
+              "Добро пожаловать в калькулятор!",
+              "Введи первое число:",
+              "Введи второе число:",
+              "Сложить или вычесть? (+/-)",
+              "Результат сложения: 12"
+            ]
+          }
+        },
+        {
+          "input": ["10", "4", "-"],
+          "expectedOutput": {
+            "pl": [
+              "Witaj w kalkulatorze!",
+              "Podaj pierwszą liczbę:",
+              "Podaj drugą liczbę:",
+              "Chcesz dodać czy odjąć? (+/-)",
+              "Wynik odejmowania: 6"
+            ],
+            "en": [
+              "Welcome to the calculator!",
+              "Enter the first number:",
+              "Enter the second number:",
+              "Do you want to add or subtract? (+/-)",
+              "Difference: 6"
+            ],
+            "ru": [
+              "Добро пожаловать в калькулятор!",
+              "Введи первое число:",
+              "Введи второе число:",
+              "Сложить или вычесть? (+/-)",
+              "Результат вычитания: 6"
+            ]
+          }
+        },
+        {
+          "input": ["7", "5", "?"],
+          "expectedOutput": {
+            "pl": [
+              "Witaj w kalkulatorze!",
+              "Podaj pierwszą liczbę:",
+              "Podaj drugą liczbę:",
+              "Chcesz dodać czy odjąć? (+/-)",
+              "Niepoprawny znak"
+            ],
+            "en": [
+              "Welcome to the calculator!",
+              "Enter the first number:",
+              "Enter the second number:",
+              "Do you want to add or subtract? (+/-)",
+              "Invalid sign"
+            ],
+            "ru": [
+              "Добро пожаловать в калькулятор!",
+              "Введи первое число:",
+              "Введи второе число:",
+              "Сложить или вычесть? (+/-)",
+              "Неверный знак"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

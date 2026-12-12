@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_go/data/models/go_not_installed_exception.dart';
 import 'package:learning_go/domain/models/course.dart';
 import 'package:learning_go/domain/models/program_run.dart';
 import 'package:learning_go/domain/models/run_status.dart';
+import 'package:learning_go/domain/use_cases/check_solution_use_case.dart';
 import 'package:learning_go/ui/features/lesson/view_models/lesson_view_model.dart';
 import 'package:learning_go/ui/features/lesson/views/lesson_screen.dart';
 import 'package:learning_go/utils/result.dart';
@@ -21,9 +24,11 @@ void main() {
     Locale locale = const Locale('en'),
     FakeCodeRunnerRepository? codeRunner,
   }) async {
+    final runner = codeRunner ?? FakeCodeRunnerRepository();
     final viewModel = LessonViewModel(
       courseRepository: FakeCourseRepository(courses: [course]),
-      codeRunnerRepository: codeRunner ?? FakeCodeRunnerRepository(),
+      codeRunnerRepository: runner,
+      checkSolutionUseCase: CheckSolutionUseCase(codeRunnerRepository: runner),
       courseId: course.id,
       lessonId: lessonId,
     );
@@ -265,6 +270,121 @@ void main() {
 
       expect(span.children, isNotEmpty);
       expect(span.toPlainText(), 'package main');
+    });
+  });
+
+  group('checking code', () {
+    testWidgets('offers Check only for lessons with checks', (tester) async {
+      await pumpLesson(tester, 'one');
+      expect(find.text('Check'), findsNothing);
+
+      await pumpLesson(tester, 'two');
+      expect(find.text('Check'), findsOneWidget);
+    });
+
+    testWidgets('praises a program that prints the expected output', (
+      tester,
+    ) async {
+      final codeRunner = FakeCodeRunnerRepository()
+        ..respond = (input) => Result.ok(
+          ProgramRun(
+            status: RunStatus.finished,
+            output: 'Name?\nHi $input!\n',
+            exitCode: 0,
+          ),
+        );
+      await pumpLesson(tester, 'two', codeRunner: codeRunner);
+
+      await tester.tap(find.text('Check'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Well done! Your program passed all the checks: 2 of 2.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('shows the input, expected and actual output on failure', (
+      tester,
+    ) async {
+      final codeRunner = FakeCodeRunnerRepository()
+        ..result = const Result.ok(
+          ProgramRun(
+            status: RunStatus.finished,
+            output: 'Hello\n',
+            exitCode: 0,
+          ),
+        );
+      await pumpLesson(tester, 'two', codeRunner: codeRunner);
+
+      await tester.tap(find.text('Check'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text("Not quite yet: check 1 of 2 didn't pass."),
+        findsOneWidget,
+      );
+      expect(find.text('Typed into your program'), findsOneWidget);
+      expect(find.text('Your program should print'), findsOneWidget);
+      expect(find.text('Your program printed'), findsOneWidget);
+      expect(
+        find.textContaining('Hi Ala!', findRichText: true),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('explains compile errors instead of comparing output', (
+      tester,
+    ) async {
+      final codeRunner = FakeCodeRunnerRepository()
+        ..result = const Result.ok(
+          ProgramRun(status: RunStatus.compileError, errors: 'oops'),
+        );
+      await pumpLesson(tester, 'two', codeRunner: codeRunner);
+
+      await tester.tap(find.text('Check'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Your code has a mistake'), findsOneWidget);
+      expect(find.text('Your program should print'), findsNothing);
+    });
+
+    testWidgets('shows progress and Stop while checking', (tester) async {
+      final codeRunner = FakeCodeRunnerRepository()..gate = Completer<void>();
+      await pumpLesson(tester, 'two', codeRunner: codeRunner);
+
+      await tester.tap(find.text('Check'));
+      await tester.pump();
+
+      expect(find.text('Checking your program…'), findsOneWidget);
+      await tester.tap(find.text('Stop'));
+      await tester.pumpAndSettle();
+      expect(find.text('You stopped the program.'), findsOneWidget);
+    });
+
+    testWidgets('checks in Polish', (tester) async {
+      final codeRunner = FakeCodeRunnerRepository()
+        ..respond = (input) => Result.ok(
+          ProgramRun(
+            status: RunStatus.finished,
+            output: 'Name?\nHi $input!\n',
+            exitCode: 0,
+          ),
+        );
+      await pumpLesson(
+        tester,
+        'two',
+        codeRunner: codeRunner,
+        locale: const Locale('pl'),
+      );
+
+      await tester.tap(find.text('Sprawdź'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Brawo! Twój program przeszedł wszystkie testy: 2 z 2.'),
+        findsOneWidget,
+      );
     });
   });
 }

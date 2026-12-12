@@ -13,17 +13,24 @@ class FakeCodeRunnerRepository implements CodeRunnerRepository {
   /// What [canRun] returns.
   bool isSupported;
 
-  /// What [run] returns.
+  /// What [run] returns, unless [respond] is set.
   Result<ProgramRun> result = const Result.ok(
     ProgramRun(status: RunStatus.finished, output: 'Hello\n', exitCode: 0),
   );
+
+  /// When set, what [run] returns for the given input.
+  Result<ProgramRun> Function(String input)? respond;
 
   /// When set, [run] waits for it (or for its stop signal) before
   /// returning, so tests can see the running state.
   Completer<void>? gate;
 
+  /// The code and input of every [run], oldest first.
+  final List<({String code, String input})> requests = [];
+
   /// The code and input of the latest [run].
-  ({String code, String input})? lastRequest;
+  ({String code, String input})? get lastRequest =>
+      requests.isEmpty ? null : requests.last;
 
   @override
   bool canRun(String programmingLanguage) => isSupported;
@@ -35,7 +42,7 @@ class FakeCodeRunnerRepository implements CodeRunnerRepository {
     String input = '',
     Future<void>? stop,
   }) async {
-    lastRequest = (code: code, input: input);
+    requests.add((code: code, input: input));
     final gate = this.gate;
     if (gate != null) {
       final stopped = await Future.any([
@@ -46,6 +53,6 @@ class FakeCodeRunnerRepository implements CodeRunnerRepository {
         return const Result.ok(ProgramRun(status: RunStatus.stopped));
       }
     }
-    return result;
+    return respond?.call(input) ?? result;
   }
 }

@@ -163,6 +163,12 @@ class _LessonContent extends StatelessWidget {
                     onRun: (code, input) =>
                         viewModel.run(code: code, input: input),
                     onStop: viewModel.stopRun,
+                    isChecking: viewModel.isChecking,
+                    lastCheck: viewModel.lastCheck,
+                    onCheck: viewModel.canCheck
+                        ? (code) =>
+                              viewModel.check(code: code, language: language)
+                        : null,
                   ),
                 ),
               ] else ...[

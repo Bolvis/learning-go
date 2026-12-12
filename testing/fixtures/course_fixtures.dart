@@ -1,6 +1,7 @@
 import 'package:learning_go/domain/models/course.dart';
 import 'package:learning_go/domain/models/lesson.dart';
 import 'package:learning_go/domain/models/localized.dart';
+import 'package:learning_go/domain/models/output_check.dart';
 import 'package:learning_go/domain/models/terminal_line.dart';
 
 /// A small valid single-language course file, using both string and
@@ -22,7 +23,11 @@ const String validCourseJson = '''
       "starterCode": ["package main", "", "func main() {", "\\t// TODO", "}"],
       "hints": ["Hint A", "Hint B"],
       "solution": "package main",
-      "exampleRun": ["What is your name?", "> Ala", "Hi Ala!"]
+      "exampleRun": ["What is your name?", "> Ala", "Hi Ala!"],
+      "checks": [
+        {"input": "Ala", "expectedOutput": ["What is your name?", "Hi Ala!"]},
+        {"expectedOutput": "Hi!"}
+      ]
     },
     {
       "id": "second",
@@ -50,7 +55,13 @@ const String multilingualCourseJson = '''
       "task": {"pl": "Zadanie.", "en": "Task."},
       "starterCode": "package main",
       "hints": {"pl": ["Podpowiedź"], "en": ["Hint", "Second hint"]},
-      "exampleRun": {"pl": ["Imię?", "> Ala"], "en": ["Name?", "> Alice"]}
+      "exampleRun": {"pl": ["Imię?", "> Ala"], "en": ["Name?", "> Alice"]},
+      "checks": [
+        {
+          "input": {"pl": "Ala", "en": "Alice"},
+          "expectedOutput": {"pl": ["Imię?", "Cześć Ala!"], "en": "Hi Alice!"}
+        }
+      ]
     }
   ]
 }
@@ -91,6 +102,16 @@ const Course testCourse = Course(
           TerminalLine(text: 'Ala', isInput: true),
         ],
       }),
+      checks: [
+        OutputCheck(
+          input: Localized({'': 'Ala'}),
+          expectedOutput: Localized({'': 'Name?\nHi Ala!'}),
+        ),
+        OutputCheck(
+          input: Localized({'': 'Bob'}),
+          expectedOutput: Localized({'': 'Name?\nHi Bob!'}),
+        ),
+      ],
     ),
     Lesson(
       id: 'three',

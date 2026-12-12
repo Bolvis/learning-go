@@ -55,6 +55,20 @@ void main() {
       expect(lesson.hints.resolve('en'), isEmpty);
       expect(lesson.solution.resolve('en'), isEmpty);
       expect(lesson.exampleRun.resolve('en'), isEmpty);
+      expect(lesson.checks, isEmpty);
+    });
+
+    test('reads checks, with optional input', () {
+      final checks = parseOk(validCourseJson).lessons.first.checks;
+
+      expect(checks, hasLength(2));
+      expect(checks.first.input.resolve('en'), 'Ala');
+      expect(
+        checks.first.expectedOutput.resolve('en'),
+        'What is your name?\nHi Ala!',
+      );
+      expect(checks.last.input.resolve('en'), isEmpty);
+      expect(checks.last.expectedOutput.resolve('en'), 'Hi!');
     });
   });
 
@@ -75,6 +89,31 @@ void main() {
       // Plain values are shared by all languages.
       expect(lesson.starterCode.resolve('pl'), 'package main');
       expect(lesson.starterCode.resolve('en'), 'package main');
+    });
+
+    test('keeps translations of checks', () {
+      final check = parseOk(multilingualCourseJson)
+          .lessons
+          .single
+          .checks
+          .single;
+
+      expect(check.input.resolve('en'), 'Alice');
+      expect(check.expectedOutput.resolve('pl'), 'Imię?\nCześć Ala!');
+    });
+
+    test('rejects a check with a missing translation', () {
+      final error = parseError(
+        multilingualCourseJson.replaceFirst(
+          '"input": {"pl": "Ala", "en": "Alice"}',
+          '"input": {"pl": "Ala"}',
+        ),
+      );
+
+      expect(error.problem, CourseFormatProblem.missingTranslation);
+      expect(error.field, 'input');
+      expect(error.value, 'en');
+      expect(error.lessonNumber, 1);
     });
 
     test('rejects a missing translation of a declared language', () {
@@ -172,6 +211,26 @@ void main() {
 
       expect(error.problem, CourseFormatProblem.missingField);
       expect(error.field, 'task');
+      expect(error.lessonNumber, 2);
+    });
+
+    test('names the lesson with a check without expected output', () {
+      final error = parseError(
+        withChange('{"expectedOutput": "Hi!"}', '{"input": "Hi"}'),
+      );
+
+      expect(error.problem, CourseFormatProblem.missingField);
+      expect(error.field, 'expectedOutput');
+      expect(error.lessonNumber, 1);
+    });
+
+    test('reports checks that are not a list', () {
+      final error = parseError(
+        withChange('"task": "Do more."', '"task": "Do more.", "checks": "x"'),
+      );
+
+      expect(error.problem, CourseFormatProblem.wrongType);
+      expect(error.field, 'checks');
       expect(error.lessonNumber, 2);
     });
 

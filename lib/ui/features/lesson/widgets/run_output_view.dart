@@ -8,7 +8,8 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/theme/color_pair.dart';
+import 'output_box.dart';
+import 'status_banner.dart';
 
 /// What happened when the learner ran their code: a friendly status and
 /// what the program printed.
@@ -37,14 +38,14 @@ class RunOutputView extends StatelessWidget {
     final error = this.error;
 
     if (isRunning) {
-      return _StatusBanner(
+      return StatusBanner(
         message: strings.runInProgress,
         colors: AppColors.cloudPair,
         showsProgress: true,
       );
     }
     if (error != null) {
-      return _StatusBanner(
+      return StatusBanner(
         message: switch (error) {
           GoNotInstalledException() => strings.goNotInstalled,
           CodeRunUnsupportedException() => strings.runInEditorNote,
@@ -85,98 +86,31 @@ class RunOutputView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StatusBanner(message: message, colors: colors),
+        StatusBanner(message: message, colors: colors),
         const SizedBox(height: AppSpacing.small),
-        Text(
-          strings.sectionOutput,
-          style: Theme.of(context).textTheme.labelLarge
-              ?.copyWith(fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: AppSpacing.xSmall),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: AppColors.code.background,
-            borderRadius: BorderRadius.circular(AppRadii.small),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.medium),
-            child: SelectableText.rich(
+        OutputBox.rich(
+          label: strings.sectionOutput,
+          spans: [
+            if (isEmpty)
               TextSpan(
-                children: [
-                  if (isEmpty)
-                    TextSpan(
-                      text: strings.runNoOutput,
-                      style: AppTypography.code(AppColors.code.foreground),
-                    ),
-                  if (run.output.isNotEmpty)
-                    TextSpan(
-                      text: run.output,
-                      style: AppTypography.code(AppColors.code.foreground),
-                    ),
-                  if (run.errors.isNotEmpty)
-                    TextSpan(
-                      text: run.output.isEmpty || run.output.endsWith('\n')
-                          ? run.errors
-                          : '\n${run.errors}',
-                      style: AppTypography.code(AppColors.codeError.foreground),
-                    ),
-                ],
+                text: strings.runNoOutput,
+                style: AppTypography.code(AppColors.code.foreground),
               ),
-            ),
-          ),
+            if (run.output.isNotEmpty)
+              TextSpan(
+                text: run.output,
+                style: AppTypography.code(AppColors.code.foreground),
+              ),
+            if (run.errors.isNotEmpty)
+              TextSpan(
+                text: run.output.isEmpty || run.output.endsWith('\n')
+                    ? run.errors
+                    : '\n${run.errors}',
+                style: AppTypography.code(AppColors.codeError.foreground),
+              ),
+          ],
         ),
       ],
-    );
-  }
-}
-
-class _StatusBanner extends StatelessWidget {
-  const _StatusBanner({
-    required this.message,
-    required this.colors,
-    this.showsProgress = false,
-  });
-
-  final String message;
-  final ColorPair colors;
-  final bool showsProgress;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      liveRegion: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.background,
-          borderRadius: BorderRadius.circular(AppRadii.small),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.medium),
-          child: Row(
-            children: [
-              if (showsProgress) ...[
-                SizedBox.square(
-                  dimension: AppSpacing.medium,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: colors.foreground,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.small),
-              ],
-              Expanded(
-                child: Text(
-                  message,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: colors.foreground,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

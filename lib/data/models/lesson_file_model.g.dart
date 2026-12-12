@@ -50,6 +50,14 @@ LessonFileModel _$LessonFileModelFromJson(
           ? {}
           : const LocalizedLinesConverter().fromJson(v as Object),
     ),
+    checks: $checkedConvert(
+      'checks',
+      (v) =>
+          (v as List<dynamic>?)
+              ?.map((e) => CheckFileModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          [],
+    ),
   );
   return val;
 });

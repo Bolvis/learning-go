@@ -73,5 +73,12 @@
   "runOutputTruncated": "Twój program wypisał za dużo, więc został zatrzymany, a resztę ucięto.",
   "runNoOutput": "(Twój program nic nie wypisał.)",
   "goNotInstalled": "Aby uruchamiać kod, zainstaluj Go ze strony go.dev/dl i uruchom aplikację ponownie.",
-  "runNotPossible": "Nie udało się uruchomić programu. Spróbuj jeszcze raz."
+  "runNotPossible": "Nie udało się uruchomić programu. Spróbuj jeszcze raz.",
+  "checkCode": "Sprawdź",
+  "checkInProgress": "Sprawdzam Twój program…",
+  "checkPassed": "{count, plural, =1{Brawo! Twój program wypisał dokładnie to, co trzeba.} other{Brawo! Twój program przeszedł wszystkie testy: {count} z {count}.}}",
+  "checkFailed": "Jeszcze nie całkiem: test {number} z {count} nie przeszedł.",
+  "checkInput": "Wpisano do Twojego programu",
+  "checkExpectedOutput": "Twój program powinien wypisać",
+  "checkActualOutput": "Twój program wypisał"
 }
