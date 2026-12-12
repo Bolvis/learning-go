@@ -47,3 +47,4 @@ Every architecture decision in this project is written down as an ADR
 | [0019](0019-every-text-in-english-polish-and-russian.md) | Every user-facing text in English, Polish and Russian | Accepted |
 | [0020](0020-multilingual-course-files.md) | Multilingual course files | Accepted |
 | [0021](0021-check-output-against-expected-output.md) | Check the learner's program against expected output | Proposed |
+| [0022](0022-windows-test-installer-with-iexpress.md) | Build a Windows test installer with IExpress | Proposed |

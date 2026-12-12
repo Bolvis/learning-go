@@ -34,6 +34,8 @@ flutter test
 - 🤖 [AGENTS.md](AGENTS.md): instructions for AI coding assistants
   (setup per <https://docs.flutter.dev/ai/get-started>)
 - 🤝 [CONTRIBUTING.md](CONTRIBUTING.md)
+- 💿 [Windows test installer](tool/installer/windows/README.md): a one-file
+  installer for people who try the app
 
 ## License
 

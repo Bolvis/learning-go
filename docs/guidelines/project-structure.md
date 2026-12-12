@@ -37,6 +37,8 @@
 │   │           └── widgets/  # widgets used only by this feature
 │   └── utils/                # result.dart and other tiny helpers
 ├── test/                     # mirrors lib/ exactly
+├── tool/
+│   └── installer/windows/    # test installer build scripts (ADR-0022)
 ├── testing/
 │   ├── fakes/                # fake_<name>_repository.dart, fake_<name>_service.dart
 │   ├── fixtures/             # sample courses, JSON payloads
