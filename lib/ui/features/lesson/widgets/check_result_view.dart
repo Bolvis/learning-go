@@ -6,6 +6,7 @@ import '../../../../domain/models/run_status.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
+import '../../../core/widgets/confetti_burst.dart';
 import 'output_box.dart';
 import 'run_output_view.dart';
 import 'status_banner.dart';
@@ -24,9 +25,12 @@ class CheckResultView extends StatelessWidget {
     final strings = AppLocalizations.of(context);
 
     return switch (result) {
-      CheckPassed(:final checkCount) => StatusBanner(
-        message: strings.checkPassed(checkCount),
-        colors: AppColors.mintPair,
+      // A new check builds a new view, so every pass throws confetti.
+      CheckPassed(:final checkCount) => ConfettiBurst(
+        child: StatusBanner(
+          message: strings.checkPassed(checkCount),
+          colors: AppColors.mintPair,
+        ),
       ),
       // Which check doesn't matter when the code doesn't compile or the
       // learner stopped it: the run explains what happened.

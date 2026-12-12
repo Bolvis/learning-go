@@ -64,6 +64,17 @@ abstract final class AppColors {
   /// Stops of the hero gradient. White text is readable on every stop.
   static const List<Color> heroGradient = [grapeDeep, oceanDeep, mintDeep];
 
+  /// Confetti thrown when the learner's program passes its checks. Never
+  /// behind text.
+  static const List<Color> confetti = [
+    sunshine,
+    tangerine,
+    berry,
+    grape,
+    ocean,
+    mint,
+  ];
+
   /// Text color on [heroGradient].
   static const Color onHeroGradient = white;
 

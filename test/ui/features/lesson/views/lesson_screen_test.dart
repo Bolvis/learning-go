@@ -6,6 +6,7 @@ import 'package:learning_go/domain/models/course.dart';
 import 'package:learning_go/domain/models/program_run.dart';
 import 'package:learning_go/domain/models/run_status.dart';
 import 'package:learning_go/domain/use_cases/check_solution_use_case.dart';
+import 'package:learning_go/ui/core/widgets/confetti_burst.dart';
 import 'package:learning_go/ui/features/lesson/view_models/lesson_view_model.dart';
 import 'package:learning_go/ui/features/lesson/views/lesson_screen.dart';
 import 'package:learning_go/utils/result.dart';
@@ -296,12 +297,16 @@ void main() {
       await pumpLesson(tester, 'two', codeRunner: codeRunner);
 
       await tester.tap(find.text('Check'));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 100));
 
       expect(
         find.text('Well done! Your program passed all the checks: 2 of 2.'),
         findsOneWidget,
       );
+      expect(find.byKey(ConfettiBurst.confettiKey), findsOneWidget);
+
+      await tester.pumpAndSettle();
+      expect(find.byKey(ConfettiBurst.confettiKey), findsNothing);
     });
 
     testWidgets('shows the input, expected and actual output on failure', (
@@ -324,6 +329,7 @@ void main() {
         find.text("Not quite yet: check 1 of 2 didn't pass."),
         findsOneWidget,
       );
+      expect(find.byKey(ConfettiBurst.confettiKey), findsNothing);
       expect(find.text('Typed into your program'), findsOneWidget);
       expect(find.text('Your program should print'), findsOneWidget);
       expect(find.text('Your program printed'), findsOneWidget);
