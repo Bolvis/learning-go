@@ -15,7 +15,7 @@ runs on Windows, Linux, macOS, Android, iOS and the web.
 
    ```sh
    flutter pub get
-   flutter run            # pick a device, e.g. -d linux / -d chrome
+   flutter run            # pick a device, e.g. -d linux / -d windows
    ```
 
 ## Quality gates (also run in CI)
